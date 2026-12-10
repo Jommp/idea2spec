@@ -1,0 +1,8 @@
+{
+  "type": "real_read_after_write",
+  "issue_url": "https://github.com/Jommp/idea2spec/issues/1",
+  "get_status": 200,
+  "title_and_body_match_approved": true,
+  "matching_issues": 1,
+  "success": true
+}

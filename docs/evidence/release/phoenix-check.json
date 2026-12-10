@@ -1,0 +1,23 @@
+{
+  "source_sha256": "9d51319be1f966ebf0a57a34e71d0042cd48070ef73fee4bde7c263b52859c3c",
+  "source_runs": 36,
+  "phoenix_spans_read_back": 36,
+  "phoenix_version": "22.3.0",
+  "host": "127.0.0.1",
+  "python_listener_bindings": [
+    {
+      "host": "::1",
+      "port": 0
+    },
+    {
+      "host": "127.0.0.1",
+      "port": 6006
+    }
+  ],
+  "ui_http_status": 200,
+  "original_times_ids_and_root_relationships_verified": true,
+  "blocked_external_connections": 0,
+  "llm_executions": 0,
+  "native_langsmith_cloud": false,
+  "academic_acceptance": "pending"
+}

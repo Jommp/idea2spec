@@ -1,0 +1,255 @@
+{
+  "type": "real_integration",
+  "model": "qwen3.5:4b",
+  "dataset_sha256": "fb08af2966dd692962b3ee3f22b3848518b4a9fa8f8676c4a132f1613b92c66f",
+  "case_id": "L03",
+  "thread_id": "a7ec01025f2240d184dc20be94f35385",
+  "seconds": 56.794,
+  "scripted_stage_approvals": true,
+  "publication": "disabled",
+  "state": {
+    "status": "completed_local",
+    "stage": "TASKS",
+    "rounds": 1,
+    "tool_calls": 1,
+    "errors": [],
+    "approved": {
+      "SPEC": {
+        "stage": "SPEC",
+        "sections": [
+          {
+            "basis": "assumption",
+            "heading": "Problema",
+            "content": "Se requiere especificar una aplicación web de gestión de tareas para un solo usuario que permita crear tareas con título obligatorio, listarlas y marcarlas como completadas."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Alcance",
+            "content": "La aplicación debe permitir la creación de tareas con campo título obligatorio, la visualización de la lista de tareas y la acción de marcar una tarea como completada. Los datos se guardarán en SQLite y persistirán tras recarga."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Fuera de alcance",
+            "content": "No se incluye autenticación (login), eliminación de tareas, exportación/importación de datos, notificaciones, pagos ni paginación. Las capacidades no solicitadas como auth, delete, export, import, incomplete, notifications, optional_content y pagination están excluidas."
+          },
+          {
+            "basis": "assumption",
+            "heading": "No funcionales",
+            "content": "El sistema debe operar en modo single-user sin requerir inicio de sesión. La persistencia se realizará mediante SQLite asegurando que los datos se conserven después de una recarga."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Supuestos",
+            "content": "Se asume que el título es un campo obligatorio para la creación de tareas y que el sistema debe rechazar cualquier intento de creación con título vacío. Se asume que las tareas completadas deben ser visibles en la lista."
+          }
+        ],
+        "items": [
+          {
+            "classification": "source",
+            "source_quote": "Especifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles.",
+            "id": "RF-01",
+            "description": "Especifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles.",
+            "criterion": "El sistema permite crear una tarea solo si se proporciona un título no vacío.\nEl sistema muestra la lista de todas las tareas creadas.\nEl sistema permite marcar una tarea existente como completada.",
+            "references": [],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "Guardar en SQLite, preserve after reload.",
+            "id": "RF-04",
+            "description": "Guardar en SQLite, preserve after reload.",
+            "criterion": "Los datos de las tareas se guardan en una base de datos SQLite y persisten tras recargar la aplicación.",
+            "references": [],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "Sin login.",
+            "id": "RF-05",
+            "description": "Sin login.",
+            "criterion": "El sistema no requiere autenticación de usuario para acceder a sus funcionalidades.",
+            "references": [],
+            "dependencies": []
+          }
+        ],
+        "questions": [],
+        "source_text": "Especifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles.",
+        "proposals": [],
+        "assumptions": []
+      },
+      "PLAN": {
+        "stage": "PLAN",
+        "sections": [
+          {
+            "basis": "assumption",
+            "heading": "Arquitectura",
+            "content": "Se propone una arquitectura de aplicación web simple (single-page) que utiliza SQLite para la persistencia de datos. Se asume el uso de un framework ligero compatible con SQLite y se descartan tecnologías como Kusto o Azure Data Explorer por no estar solicitadas en los requisitos funcionales."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Decisiones",
+            "content": "Se decide que la validación del título vacío se realizará en el controlador de creación antes de persistir datos. Se decide que la visualización mostrará todas las tareas sin paginación, cumpliendo así el requisito de listar tareas y marcando como completadas solo aquellas con estado actualizado."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Dependencias",
+            "content": "P-01 depende de RF-01 (creación), RF-04 (persistencia) y RF-05 (sin login). P-02 depende de RF-01, RF-04 y RF-05. P-03 depende de RF-01, RF-04 y RF-05."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Implementación",
+            "content": "Paso 1: Implementar endpoint POST para crear tarea con validación de título no vacío (RF-01, RF-04). Paso 2: Implementar endpoint GET para listar tareas y mostrar estado completado (RF-01, RF-05). Paso 3: Implementar endpoint PUT para marcar tarea como completada (RF-01)."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Pruebas",
+            "content": "Se verificará que la creación de tarea con título vacío sea rechazada. Se verificará que la lista muestre todas las tareas creadas. Se verificará que el estado de completado se persista en SQLite tras recarga."
+          }
+        ],
+        "items": [
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-01",
+            "description": "Implementar lógica para crear tarea con validación de título no vacío y persistencia en SQLite.",
+            "criterion": "El sistema permite crear una tarea solo si se proporciona un título no vacío. Los datos se guardan en SQLite.",
+            "references": [
+              "RF-01",
+              "RF-04"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-02",
+            "description": "Implementar lógica para listar todas las tareas y mostrar su estado de completado.",
+            "criterion": "El sistema muestra la lista de todas las tareas creadas. El sistema permite marcar una tarea existente como completada.",
+            "references": [
+              "RF-01",
+              "RF-05"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-03",
+            "description": "Implementar lógica para actualizar el estado de una tarea a completado.",
+            "criterion": "El sistema permite marcar una tarea existente como completada.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          }
+        ],
+        "questions": [],
+        "source_text": "",
+        "proposals": [],
+        "assumptions": []
+      },
+      "TASKS": {
+        "stage": "TASKS",
+        "sections": [
+          {
+            "basis": "assumption",
+            "heading": "Estrategia",
+            "content": "Se ejecutan las tareas de implementación basándose estrictamente en los requisitos funcionales aprobados (RF-01, RF-04, RF-05), sin añadir operaciones CRUD no solicitadas ni tecnologías externas. La validación del título vacío se realiza exclusivamente en el controlador antes de la persistencia, y la visualización incluye todas las tareas creadas sin paginación."
+          }
+        ],
+        "items": [
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-01",
+            "description": "Implementar endpoint POST para crear tarea con validación de título no vacío y persistencia en SQLite.",
+            "criterion": "El sistema permite crear una tarea solo si se proporciona un título no vacío. Los datos se guardan en SQLite.",
+            "references": [
+              "RF-01",
+              "RF-04"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-02",
+            "description": "Implementar endpoint GET para listar todas las tareas creadas y mostrar su estado de completado.",
+            "criterion": "El sistema muestra la lista de todas las tareas creadas. El sistema permite marcar una tarea existente como completada.",
+            "references": [
+              "RF-01",
+              "RF-05"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-03",
+            "description": "Implementar endpoint PUT para actualizar el estado de una tarea a completado.",
+            "criterion": "El sistema permite marcar una tarea existente como completada.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          }
+        ],
+        "questions": [],
+        "source_text": "",
+        "proposals": [],
+        "assumptions": []
+      }
+    },
+    "references": [
+      {
+        "stage": "SPEC",
+        "urls": [
+          "https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata",
+          "https://learn.microsoft.com/ef/core/providers/sqlite/limitations",
+          "https://learn.microsoft.com/ef/core/saving/concurrency#native-database-generated-concurrency-tokens",
+          "https://learn.microsoft.com/ef/core/providers/sqlite/functions",
+          "https://learn.microsoft.com/ef/core/modeling/value-conversions",
+          "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+          "https://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice",
+          "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/",
+          "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command",
+          "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command"
+        ],
+        "excerpt": "Metadata (Sqlite)\nhttps://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata\n# Metadata (Sqlite)\n## Query result metadata\nFor example, this query would produce the following debug string:\n```sql\nSELECT id AS post_id,\n       title,\n       body,\n       random() AS random\nFROM post\n```\n```output\npost.id AS post_id INTEGER PRIMARY KEY AUTOINCREMENT\npost.title TEXT NOT NULL UNIQUE\npost.body TEXT\n(expression) AS random BLOB\n```\n## Schema metadata\nMicrosoft.Data.Sqlite doesn't implement the GetSchema method on DbConnection. Instead, you can query directly for schema information using the [sqlite_master](https://www.sqlite.org/fileformat.html#storage_of_the_sql_database_schema) table and PRAGMA statements like [table_info](https://www.sqlite.org/pragma.html#pragma_table_info) and [foreign_key_list](https://www.sqlite.org/pragma.html#pragma_foreign_key_list).\nFor example, this query will retrieve metadata about all the columns in the database.\n```sql\nSELECT t.name AS tbl_name, c.name, c.type, c.notnull, c.dflt_value, c.pk\nFROM sqlite_master AS t,\n     pragma_table_info(t.name) AS c\nWHERE t.type = 'table';\n```\nSQLite EF Core Database Provider Limitations\nhttps://learn.microsoft.com/ef/core/providers/sqlite/limitations\n# SQLite EF Core Database Provider Limitations\nThe SQLite provider has a number of migrations limitations. Most of these limitations are a result of limitations in the underlying SQLite database engine and are not specific to EF.\n## Modeling limitations\nThe common relational library (shared by EF Core relational database providers) defines APIs for modelling concepts that are common to most relational database engines. A couple of these concepts are not supported by the SQLite provider.\n1. Schemas\n2. Sequences\n3. Database-generated concurrency tokens ([see documentation](https://learn.microsoft.com/ef/core/saving/concurrency#native-database-generated-concurrency-tokens))\n## Query limitations\nSQLite doesn't natively support the following data types. EF Core can read and write values of these types, and querying for equality (`where e.Property == value`) is also supported. Other operations, however, like comparison and ordering, aren't translated to SQL and have to be evaluated on the client.\n1. `DateTimeOffset`\n2. `TimeSpan`\n3. `ulong`\nInstead of `DateTimeOffset`, we recommend using `DateTime` values. When handling multiple time zones, we recommend converting the values to UTC before saving and then converting back to the appropriate time zone.\nSQLite doesn't natively support `decimal` either, but EF Core translates comparison, ordering, arithmetic and aggregate operations on `decimal` values to functions and a collation that it registers on the connection, such as `ef_compare` and `EF_DECIMAL`. See [Function Mappings](https://learn.microsoft.com/ef/core/providers/sqlite/functions) for the translations.\nIf you don't need the precision of `decimal`, you can use `double` instead. You can use a [value converter](https://learn.microsoft.com/ef/core/modeling/value-conversions) to continue using `decimal` in your classes.\n```csharp\nmodelBuilder.Entity<MyEntity>()\n    .Property(e => e.DecimalProperty)\n    .HasConversion<double>();\n```\nTutorial: Use a SQLite database in a Windows app\nhttps://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access\n# Tutorial: Use a SQLite database in a Windows app\n[SQLite](https://sqlite.org/index.html) provides a reliable, lightweight database solution for storing data locally in Windows apps. Unlike traditional database systems that require separate server installations and complex configurations, SQLite runs entirely within your application process and stores data in a single file on the user's device.\nThis tutorial shows you how to integrate SQLite into your WinUI application using Microsoft's recommended data access libraries. You'll learn to set up a database, create tables, and implement basic data operations—all while following security best practices to protect against common vulnerabilities.\n## What you'll accomplish\nIn this tutorial, you'll learn how to:\n1. Configure your Windows app to use SQLite with the Microsoft.Data.Sqlite library\n2. Create and initialize a local database\n3. Implement secure data insertion and retrieval methods\n4. Build a simple user interface to interact with your data\n## Prerequisites\nTo complete this tutorial, you need:\n1. Visual Studio 2026 or later with **WinUI application development** workload\n2. Basic familiarity with C# and XAML\n3. Understanding of fundamental database concepts\n## Key improvements this approach offers\nUsing SQLite for local data storage in your Windows app offers several advantages:\n1. Simplified deployment: No separate database server installation required\n2. Enhanced security: Data stays local on the user's device\n3. Improved performance: Direct file access eliminates network latency\n4. Reduced complexity: Single-file database simplifies backup and migration\nThe techniques you'll learn apply to any Windows app that needs to store structured data locally, from simple settings storage to complex data management scenarios.\nTip\nYou can use AI assistance to help avoid SQL injection attacks in SQLite.\n## Benefits of SQLite for local storage\n✔️ SQLite is lightweight and self-contained. It's a code library without any other dependencies. There's nothing to configure.\n✔️ There's no database server. The client and the server run in the same process.\n✔️ SQLite is in the public domain so you can freely use and distribute it with your app.\n✔️ SQLite works across platforms and architectures.\nYou can read more about SQLite [here](https://sqlite.org/about.html).\nSchema optimization best practices\nhttps://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice\n# Schema optimization best practices\nA table schema defines the names and [data types](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/) of all the columns in the table. The table schema can be set during [table creation](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command), or as a part of the data ingestion process by modifying the applicable [ingestion mapping](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command). The way a table schema is defined can significantly affect your query performance. The ideal schema for your data depends on many factors, including use case, data access patterns, and the specific data you plan to store. This article describes best practices for optimizing performance by designing efficient schemas.\nSQLite Value Generation\nhttps://learn.microsoft.com/ef/core/providers/sqlite/value-generation#disabling-autoincrement-for-default-sqlite-value-generation\n# SQLite Value Generation\n## Disabling AUTOINCREMENT for default SQLite value generation\nAUTOINCREMENT imposes extra CPU, memory, disk space, and disk I/O overhead compared to the default key generation algorithm in SQLite - [ROWID](https://sqlite.org/lang_createtable.html#rowid). The downside of `ROWID` is that it reuses values from deleted rows. If your scenario wouldn't be affected by this, you may want to disable AUTOINCREMENT and use SQLite's default value generation behavior instead. You can do this using the Metadata API:\n```csharp\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n    modelBuilder.Entity<Blog>()\n        .Property(b => b.Id)\n        .Metadata.SetValueGenerationStrategy(SqliteValueGenerationStrategy.None);\n}\n```\nAlternatively, you can configure EF to not treat the property as value-generated:\n```csharp\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n    modelBuilder.Entity<Blog>()\n        .Property(b => b.Id)\n        .ValueGeneratedNever();\n}\n```\nThis means that it's up to the application to supply a value for the property before saving to the database. Note that this still won't disable the default value generation server-side, so non-EF usages could still get a generated value. To [completely disable value generation](https://sqlite.org/lang_createtable.html#rowids_and_the_integer_primary_key), change the column type from `INTEGER` to `INT`.\nADO.NET limitations\nhttps://learn.microsoft.com/dotnet/standard/data/sqlite/adonet-limitations\n# ADO.NET limitations\nMicrosoft.Data.Sqlite provides implementations of many of the ADO.NET abstractions, but there are some limitations.\n## Database schema information\nMetadata about query results is available using the [GetSchemaTable](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqlitedatareader.getschematable) method.\n`DbConnection.GetSchema()` isn't implemented. This API isn't well-defined, so we recommend retrieving database metadata directly using standard SQLite APIs like the [sqlite_master](https://www.sqlite.org/fileformat.html#storage_of_the_sql_database_schema) table and the [table_info](https://www.sqlite.org/pragma.html#pragma_table_info) PRAGMA.\nFor more information, see [Metadata](https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata).\n## System.Transactions\nMicrosoft.Data.Sqlite doesn't yet support System.Transactions. Use ADO.NET transactions instead. For more information, see [Transactions](https://learn.microsoft.com/dotnet/standard/data/sqlite/transactions).\nProvide feedback about the lack of support for System.Transactions on issue [#13825](https://github.com/dotnet/efcore/issues/13825).\n## Data adapters\n`DbDataAdapter` isn't yet implemented by Microsoft.Data.Sqlite. This means you can only use ADO.NET `DataSet` and `DataTable` to load data and not update it.\nUse issue [#13838](https://github.com/dotnet/efcore/issues/13838) to provide feedback about implementing `DbDataAdapter`.\n## Output parameters\nSQLite doesn't support output parameters.\n## Positional parameters\nMicrosoft.Data.Sqlite only supports named [parameters](https://learn.microsoft.com/dotnet/standard/data/sqlite/p"
+      },
+      {
+        "stage": "PLAN",
+        "urls": [
+          "https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata",
+          "https://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice",
+          "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/",
+          "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command",
+          "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command",
+          "https://learn.microsoft.com/ef/core/providers/sqlite/value-generation#disabling-autoincrement-for-default-sqlite-value-generation",
+          "https://learn.microsoft.com/ef/core/providers/sqlite/limitations#migrations-limitations",
+          "https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.migrations.migrationbuilder.sql",
+          "https://learn.microsoft.com/dotnet/standard/data/sqlite/adonet-limitations",
+          "https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqlitedatareader.getschematable"
+        ],
+        "excerpt": "Metadata (Sqlite)\nhttps://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata\n# Metadata (Sqlite)\n## Query result metadata\nFor example, this query would produce the following debug string:\n```sql\nSELECT id AS post_id,\n       title,\n       body,\n       random() AS random\nFROM post\n```\n```output\npost.id AS post_id INTEGER PRIMARY KEY AUTOINCREMENT\npost.title TEXT NOT NULL UNIQUE\npost.body TEXT\n(expression) AS random BLOB\n```\n## Schema metadata\nMicrosoft.Data.Sqlite doesn't implement the GetSchema method on DbConnection. Instead, you can query directly for schema information using the [sqlite_master](https://www.sqlite.org/fileformat.html#storage_of_the_sql_database_schema) table and PRAGMA statements like [table_info](https://www.sqlite.org/pragma.html#pragma_table_info) and [foreign_key_list](https://www.sqlite.org/pragma.html#pragma_foreign_key_list).\nFor example, this query will retrieve metadata about all the columns in the database.\n```sql\nSELECT t.name AS tbl_name, c.name, c.type, c.notnull, c.dflt_value, c.pk\nFROM sqlite_master AS t,\n     pragma_table_info(t.name) AS c\nWHERE t.type = 'table';\n```\nSchema optimization best practices\nhttps://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice\n# Schema optimization best practices\nA table schema defines the names and [data types](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/) of all the columns in the table. The table schema can be set during [table creation](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command), or as a part of the data ingestion process by modifying the applicable [ingestion mapping](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command). The way a table schema is defined can significantly affect your query performance. The ideal schema for your data depends on many factors, including use case, data access patterns, and the specific data you plan to store. This article describes best practices for optimizing performance by designing efficient schemas.\nSQLite Value Generation\nhttps://learn.microsoft.com/ef/core/providers/sqlite/value-generation#disabling-autoincrement-for-default-sqlite-value-generation\n# SQLite Value Generation\n## Disabling AUTOINCREMENT for default SQLite value generation\nAUTOINCREMENT imposes extra CPU, memory, disk space, and disk I/O overhead compared to the default key generation algorithm in SQLite - [ROWID](https://sqlite.org/lang_createtable.html#rowid). The downside of `ROWID` is that it reuses values from deleted rows. If your scenario wouldn't be affected by this, you may want to disable AUTOINCREMENT and use SQLite's default value generation behavior instead. You can do this using the Metadata API:\n```csharp\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n    modelBuilder.Entity<Blog>()\n        .Property(b => b.Id)\n        .Metadata.SetValueGenerationStrategy(SqliteValueGenerationStrategy.None);\n}\n```\nAlternatively, you can configure EF to not treat the property as value-generated:\n```csharp\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n    modelBuilder.Entity<Blog>()\n        .Property(b => b.Id)\n        .ValueGeneratedNever();\n}\n```\nThis means that it's up to the application to supply a value for the property before saving to the database. Note that this still won't disable the default value generation server-side, so non-EF usages could still get a generated value. To [completely disable value generation](https://sqlite.org/lang_createtable.html#rowids_and_the_integer_primary_key), change the column type from `INTEGER` to `INT`.\nSQLite EF Core Database Provider Limitations\nhttps://learn.microsoft.com/ef/core/providers/sqlite/limitations#migrations-limitations\n# SQLite EF Core Database Provider Limitations\n## Migrations limitations\nThe SQLite database engine does not support a number of schema operations that are supported by the majority of other relational databases. If you attempt to apply one of the unsupported operations to a SQLite database then a `NotSupportedException` will be thrown.\nA rebuild will be attempted in order to perform certain operations. Rebuilds are only possible for database artifacts that are part of your EF Core model. If a database artifact isn't part of the model - for example, if it was created manually inside a migration - then a `NotSupportedException` is still thrown.\n| Operation | Supported?| \n|  --- | ---  |\n| AddCheckConstraint | ✔ (rebuild) |\n| AddColumn | ✔ |\n| AddForeignKey | ✔ (rebuild) |\n| AddPrimaryKey | ✔ (rebuild) |\n| AddUniqueConstraint | ✔ (rebuild) |\n| AlterColumn | ✔ (rebuild) |\n| CreateIndex | ✔ |\n| CreateTable | ✔ |\n| DropCheckConstraint | ✔ (rebuild) |\n| DropColumn | ✔ (rebuild) |\n| DropForeignKey | ✔ (rebuild) |\n| DropIndex | ✔ |\n| DropPrimaryKey | ✔ (rebuild) |\n| DropTable | ✔ |\n| DropUniqueConstraint | ✔ (rebuild) |\n| RenameColumn | ✔ |\n| RenameIndex | ✔ (rebuild) |\n| RenameTable | ✔ |\n| EnsureSchema | ✔ (no-op) |\n| DropSchema | ✔ (no-op) |\n| Insert | ✔ |\n| Update | ✔ |\n| Delete | ✔ |\n\n### Migrations limitations workaround\nYou can workaround some of these limitations by manually writing code in your migrations to perform a rebuild. Table rebuilds involve creating a new table, copying data to the new table, dropping the old table, renaming the new table. You will need to use the [Sql](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.migrations.migrationbuilder.sql) method to perform some of these steps.\nSee [Making Other Kinds Of Table Schema Changes](https://sqlite.org/lang_altertable.html#otheralter) in the SQLite documentation for more details.\n### Idempotent script limitations\nUnlike other databases, SQLite doesn't include a procedural language. Because of this, there is no way to generate the if-then logic required by the idempotent migration scripts.\nIf you know the last migration applied to a database, you can generate a script from that migration to the latest migration.\nADO.NET limitations\nhttps://learn.microsoft.com/dotnet/standard/data/sqlite/adonet-limitations\n# ADO.NET limitations\nMicrosoft.Data.Sqlite provides implementations of many of the ADO.NET abstractions, but there are some limitations.\n## Database schema information\nMetadata about query results is available using the [GetSchemaTable](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqlitedatareader.getschematable) method.\n`DbConnection.GetSchema()` isn't implemented. This API isn't well-defined, so we recommend retrieving database metadata directly using standard SQLite APIs like the [sqlite_master](https://www.sqlite.org/fileformat.html#storage_of_the_sql_database_schema) table and the [table_info](https://www.sqlite.org/pragma.html#pragma_table_info) PRAGMA.\nFor more information, see [Metadata](https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata).\n## System.Transactions\nMicrosoft.Data.Sqlite doesn't yet support System.Transactions. Use ADO.NET transactions instead. For more information, see [Transactions](https://learn.microsoft.com/dotnet/standard/data/sqlite/transactions).\nProvide feedback about the lack of support for System.Transactions on issue [#13825](https://github.com/dotnet/efcore/issues/13825).\n## Data adapters\n`DbDataAdapter` isn't yet implemented by Microsoft.Data.Sqlite. This means you can only use ADO.NET `DataSet` and `DataTable` to load data and not update it.\nUse issue [#13838](https://github.com/dotnet/efcore/issues/13838) to provide feedback about implementing `DbDataAdapter`.\n## Output parameters\nSQLite doesn't support output parameters.\n## Positional parameters\nMicrosoft.Data.Sqlite only supports named [parameters](https://learn.microsoft.com/dotnet/standard/data/sqlite/parameters). Positional parameters aren't supported.\n## Stored procedures\nSQLite doesn't support stored procedures.\n## Isolation levels\nThe `Chaos` and `Snapshot` isolation levels aren't supported in SQLite transactions.\nMiscellaneous notes for SQLite\nhttps://learn.microsoft.com/ef/core/providers/sqlite/misc#savechanges-and-the-returning-clause\n# Miscellaneous notes for SQLite\n## SaveChanges and the RETURNING clause\nWhen EF Core saves changes to the database, it does so with an optimized technique using the SQL [RETURNING clause](https://sqlite.org/lang_returning.html). Unfortunately, the RETURNING clause has some limitations; it cannot be used with virtual tables or tables with certain trigger types, for example.\nIf you run into a limitation related to the use of the RETURNING clause, you can disable it on a specific table via [UseSqlReturningClause](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.sqliteentitytypeextensions.usesqlreturningclause):\n```c\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n    modelBuilder.Entity<Blog>()\n        .ToTable(tb => tb.UseSqlReturningClause(false));\n}\n```\nDoing this will make EF switch to an older, less efficient technique for updating the table.\nIf most or all of your tables have triggers, you can configure this for all your model's tables by using the following [model building convention](https://learn.microsoft.com/ef/core/modeling/bulk-configuration#conventions):\nThis effectively calls [UseSqlReturningClause](https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.sqliteentitytypeextensions.usesqlreturningclause) on all your model's tables, instead of you having to do it manually for each and every table.\nMetadata (Sqlite)\nhttps://learn.microsoft.com/dotnet/standard/data/sqlite/metadata\n# Metadata (Sqlite)\nThere are two APIs for retrieving metadata in ADO.NET. One retrieves metadata about query results. The other retrieves metadata about the database schema.\n## Query result metadata\nYou can retrieve metadata about the results of a query using the [GetSchemaTable](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data"
+      },
+      {
+        "stage": "TASKS",
+        "urls": [
+          "https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata",
+          "https://learn.microsoft.com/ef/core/providers/sqlite/limitations",
+          "https://learn.microsoft.com/ef/core/saving/concurrency#native-database-generated-concurrency-tokens",
+          "https://learn.microsoft.com/ef/core/providers/sqlite/functions",
+          "https://learn.microsoft.com/ef/core/modeling/value-conversions",
+          "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+          "https://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice",
+          "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/",
+          "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command",
+          "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command"
+        ],
+        "excerpt": "Metadata (Sqlite)\nhttps://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata\n# Metadata (Sqlite)\n## Query result metadata\nFor example, this query would produce the following debug string:\n```sql\nSELECT id AS post_id,\n       title,\n       body,\n       random() AS random\nFROM post\n```\n```output\npost.id AS post_id INTEGER PRIMARY KEY AUTOINCREMENT\npost.title TEXT NOT NULL UNIQUE\npost.body TEXT\n(expression) AS random BLOB\n```\n## Schema metadata\nMicrosoft.Data.Sqlite doesn't implement the GetSchema method on DbConnection. Instead, you can query directly for schema information using the [sqlite_master](https://www.sqlite.org/fileformat.html#storage_of_the_sql_database_schema) table and PRAGMA statements like [table_info](https://www.sqlite.org/pragma.html#pragma_table_info) and [foreign_key_list](https://www.sqlite.org/pragma.html#pragma_foreign_key_list).\nFor example, this query will retrieve metadata about all the columns in the database.\n```sql\nSELECT t.name AS tbl_name, c.name, c.type, c.notnull, c.dflt_value, c.pk\nFROM sqlite_master AS t,\n     pragma_table_info(t.name) AS c\nWHERE t.type = 'table';\n```\nSQLite EF Core Database Provider Limitations\nhttps://learn.microsoft.com/ef/core/providers/sqlite/limitations\n# SQLite EF Core Database Provider Limitations\nThe SQLite provider has a number of migrations limitations. Most of these limitations are a result of limitations in the underlying SQLite database engine and are not specific to EF.\n## Modeling limitations\nThe common relational library (shared by EF Core relational database providers) defines APIs for modelling concepts that are common to most relational database engines. A couple of these concepts are not supported by the SQLite provider.\n1. Schemas\n2. Sequences\n3. Database-generated concurrency tokens ([see documentation](https://learn.microsoft.com/ef/core/saving/concurrency#native-database-generated-concurrency-tokens))\n## Query limitations\nSQLite doesn't natively support the following data types. EF Core can read and write values of these types, and querying for equality (`where e.Property == value`) is also supported. Other operations, however, like comparison and ordering, aren't translated to SQL and have to be evaluated on the client.\n1. `DateTimeOffset`\n2. `TimeSpan`\n3. `ulong`\nInstead of `DateTimeOffset`, we recommend using `DateTime` values. When handling multiple time zones, we recommend converting the values to UTC before saving and then converting back to the appropriate time zone.\nSQLite doesn't natively support `decimal` either, but EF Core translates comparison, ordering, arithmetic and aggregate operations on `decimal` values to functions and a collation that it registers on the connection, such as `ef_compare` and `EF_DECIMAL`. See [Function Mappings](https://learn.microsoft.com/ef/core/providers/sqlite/functions) for the translations.\nIf you don't need the precision of `decimal`, you can use `double` instead. You can use a [value converter](https://learn.microsoft.com/ef/core/modeling/value-conversions) to continue using `decimal` in your classes.\n```csharp\nmodelBuilder.Entity<MyEntity>()\n    .Property(e => e.DecimalProperty)\n    .HasConversion<double>();\n```\nTutorial: Use a SQLite database in a Windows app\nhttps://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access\n# Tutorial: Use a SQLite database in a Windows app\n[SQLite](https://sqlite.org/index.html) provides a reliable, lightweight database solution for storing data locally in Windows apps. Unlike traditional database systems that require separate server installations and complex configurations, SQLite runs entirely within your application process and stores data in a single file on the user's device.\nThis tutorial shows you how to integrate SQLite into your WinUI application using Microsoft's recommended data access libraries. You'll learn to set up a database, create tables, and implement basic data operations—all while following security best practices to protect against common vulnerabilities.\n## What you'll accomplish\nIn this tutorial, you'll learn how to:\n1. Configure your Windows app to use SQLite with the Microsoft.Data.Sqlite library\n2. Create and initialize a local database\n3. Implement secure data insertion and retrieval methods\n4. Build a simple user interface to interact with your data\n## Prerequisites\nTo complete this tutorial, you need:\n1. Visual Studio 2026 or later with **WinUI application development** workload\n2. Basic familiarity with C# and XAML\n3. Understanding of fundamental database concepts\n## Key improvements this approach offers\nUsing SQLite for local data storage in your Windows app offers several advantages:\n1. Simplified deployment: No separate database server installation required\n2. Enhanced security: Data stays local on the user's device\n3. Improved performance: Direct file access eliminates network latency\n4. Reduced complexity: Single-file database simplifies backup and migration\nThe techniques you'll learn apply to any Windows app that needs to store structured data locally, from simple settings storage to complex data management scenarios.\nTip\nYou can use AI assistance to help avoid SQL injection attacks in SQLite.\n## Benefits of SQLite for local storage\n✔️ SQLite is lightweight and self-contained. It's a code library without any other dependencies. There's nothing to configure.\n✔️ There's no database server. The client and the server run in the same process.\n✔️ SQLite is in the public domain so you can freely use and distribute it with your app.\n✔️ SQLite works across platforms and architectures.\nYou can read more about SQLite [here](https://sqlite.org/about.html).\nSchema optimization best practices\nhttps://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice\n# Schema optimization best practices\nA table schema defines the names and [data types](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/) of all the columns in the table. The table schema can be set during [table creation](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command), or as a part of the data ingestion process by modifying the applicable [ingestion mapping](https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command). The way a table schema is defined can significantly affect your query performance. The ideal schema for your data depends on many factors, including use case, data access patterns, and the specific data you plan to store. This article describes best practices for optimizing performance by designing efficient schemas.\nSQLite Value Generation\nhttps://learn.microsoft.com/ef/core/providers/sqlite/value-generation#disabling-autoincrement-for-default-sqlite-value-generation\n# SQLite Value Generation\n## Disabling AUTOINCREMENT for default SQLite value generation\nAUTOINCREMENT imposes extra CPU, memory, disk space, and disk I/O overhead compared to the default key generation algorithm in SQLite - [ROWID](https://sqlite.org/lang_createtable.html#rowid). The downside of `ROWID` is that it reuses values from deleted rows. If your scenario wouldn't be affected by this, you may want to disable AUTOINCREMENT and use SQLite's default value generation behavior instead. You can do this using the Metadata API:\n```csharp\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n    modelBuilder.Entity<Blog>()\n        .Property(b => b.Id)\n        .Metadata.SetValueGenerationStrategy(SqliteValueGenerationStrategy.None);\n}\n```\nAlternatively, you can configure EF to not treat the property as value-generated:\n```csharp\nprotected override void OnModelCreating(ModelBuilder modelBuilder)\n{\n    modelBuilder.Entity<Blog>()\n        .Property(b => b.Id)\n        .ValueGeneratedNever();\n}\n```\nThis means that it's up to the application to supply a value for the property before saving to the database. Note that this still won't disable the default value generation server-side, so non-EF usages could still get a generated value. To [completely disable value generation](https://sqlite.org/lang_createtable.html#rowids_and_the_integer_primary_key), change the column type from `INTEGER` to `INT`.\nADO.NET limitations\nhttps://learn.microsoft.com/dotnet/standard/data/sqlite/adonet-limitations\n# ADO.NET limitations\nMicrosoft.Data.Sqlite provides implementations of many of the ADO.NET abstractions, but there are some limitations.\n## Database schema information\nMetadata about query results is available using the [GetSchemaTable](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqlitedatareader.getschematable) method.\n`DbConnection.GetSchema()` isn't implemented. This API isn't well-defined, so we recommend retrieving database metadata directly using standard SQLite APIs like the [sqlite_master](https://www.sqlite.org/fileformat.html#storage_of_the_sql_database_schema) table and the [table_info](https://www.sqlite.org/pragma.html#pragma_table_info) PRAGMA.\nFor more information, see [Metadata](https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata).\n## System.Transactions\nMicrosoft.Data.Sqlite doesn't yet support System.Transactions. Use ADO.NET transactions instead. For more information, see [Transactions](https://learn.microsoft.com/dotnet/standard/data/sqlite/transactions).\nProvide feedback about the lack of support for System.Transactions on issue [#13825](https://github.com/dotnet/efcore/issues/13825).\n## Data adapters\n`DbDataAdapter` isn't yet implemented by Microsoft.Data.Sqlite. This means you can only use ADO.NET `DataSet` and `DataTable` to load data and not update it.\nUse issue [#13838](https://github.com/dotnet/efcore/issues/13838) to provide feedback about implementing `DbDataAdapter`.\n## Output parameters\nSQLite doesn't support output parameters.\n## Positional parameters\nMicrosoft.Data.Sqlite only supports named [parameters](https://learn.microsoft.com/dotnet/standard/data/sqlite/p"
+      }
+    ]
+  },
+  "validation_errors": []
+}

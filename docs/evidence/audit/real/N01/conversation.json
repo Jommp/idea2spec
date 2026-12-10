@@ -1,0 +1,133 @@
+[
+  {
+    "actor": "test",
+    "input": "Especifica una API REST de inventario para un almacén académico. Productos con SKU único, nombre y cantidad no negativa. Crear, consultar y ajustar existencias; rechazar SKU duplicado con 409 y cantidad negativa con 400. Sin usuarios ni pagos. JSON y SQLite, pruebas de esos errores."
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "SPEC",
+      "draft": "# SPEC\n\n## Problema\n\n**Supuesto explícito; revisar**\n\nSe requiere definir una API REST para gestionar el inventario de un almacén académico, enfocándose en la creación, consulta y actualización de productos sin autenticación ni pagos.\n\n## Alcance\n\n**Supuesto explícito; revisar**\n\nLa API debe soportar operaciones CRUD para productos con SKU único, nombre y cantidad no negativa, utilizando JSON como formato de representación y SQLite como base de datos.\n\n## Fuera de alcance\n\n**Supuesto explícito; revisar**\n\nNo se incluyen usuarios, autenticación, pagos ni operaciones de eliminación (DELETE) explícitamente solicitadas en la solicitud original.\n\n## No funcionales\n\n**Supuesto explícito; revisar**\n\nLa API debe devolver códigos HTTP 409 para SKU duplicado y 400 para cantidad negativa, siguiendo las mejores prácticas de diseño RESTful documentadas.\n\n## Supuestos\n\n**Supuesto explícito; revisar**\n\nSe asume que el cliente enviará solicitudes HTTP estándar con encabezados JSON y que la validación de integridad del SKU se realiza a nivel de aplicación antes de persistir en SQLite.\n\n## Fuente de alcance del usuario (sin ampliaciones del modelo)\n\nEspecifica una API REST de inventario para un almacén académico. Productos con SKU único, nombre y cantidad no negativa. Crear, consultar y ajustar existencias; rechazar SKU duplicado con 409 y cantidad negativa con 400. Sin usuarios ni pagos. JSON y SQLite, pruebas de esos errores.\n\n## Requisitos y criterios de aceptación\n\n### RF-01\n\nEspecifica una API REST de inventario para un almacén académico. Productos con SKU único, nombre y cantidad no negativa. Crear, consultar y ajustar existencias; rechazar SKU duplicado con 409 y cantidad negativa con 400. Sin usuarios ni pagos. JSON y SQLite, pruebas de esos errores.\n\nCriterio: La API debe permitir crear, consultar y actualizar productos con SKU único, nombre y cantidad no negativa.\nLa API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409.\nLa API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\nLa API debe utilizar JSON como formato de representación de recursos y SQLite como base de datos.\nLa API debe incluir pruebas que validen los errores de SKU duplicado y cantidad negativa.\nLa API debe operar sin autenticación de usuarios ni procesamiento de pagos.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods",
+        "https://learn.microsoft.com/azure/architecture/best-practices/api-implementation#handling-exceptions",
+        "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling",
+        "https://learn.microsoft.com/en-us/azure/well-architected/security/monitor-threats",
+        "https://learn.microsoft.com/onedrive/developer/rest-api/concepts/errors?view=odsp-graph-online",
+        "https://learn.microsoft.com/rest/api/storageservices/common-rest-api-error-codes",
+        "https://learn.microsoft.com/troubleshoot/azure/application-gateway/http-response-codes#4xx-response-codes-client-error",
+        "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-metrics#metrics-supported-by-application-gateway-v2-sku",
+        "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-diagnostics#diagnostic-logging",
+        "https://learn.microsoft.com/partner-center/developer/referrals-api-response-codes#error-responses"
+      ],
+      "errors": [],
+      "rounds": 1,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "confirmar"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "PLAN",
+      "draft": "# PLAN\n\n## Arquitectura\n\n**Supuesto explícito; revisar**\n\nSe define una arquitectura RESTful donde los endpoints POST y PUT gestionan la creación/actualización de productos, devolviendo códigos HTTP específicos (200 para éxito, 409 para SKU duplicado, 400 para cantidad negativa) según las mejores prácticas documentadas. La representación de recursos se codifica en JSON (`application/json`) y persistencia se realiza en SQLite, sin autenticación ni operaciones DELETE solicitadas.\n\n## Decisiones\n\n**Supuesto explícito; revisar**\n\nSe decide no incluir autenticación, usuarios ni pagos por estar fuera del alcance explícito. Se asume que la validación de integridad del SKU se realiza a nivel de aplicación antes de persistir en SQLite. Se propone devolver 204 (NO CONTENT) para operaciones exitosas sin cuerpo de respuesta, alineado con las referencias de Microsoft sobre DELETE y PATCH.\n\n## Dependencias\n\n**Supuesto explícito; revisar**\n\nLa implementación depende del requisito funcional RF-01 que establece el alcance de la API REST, los tipos de datos (SKU único, cantidad no negativa) y los códigos de error específicos (409, 400). No hay dependencias externas a este plan.\n\n## Implementación\n\n**Supuesto explícito; revisar**\n\nSe implementan endpoints para crear y consultar productos utilizando JSON como formato de entrada/salida. El endpoint de actualización debe validar la existencia del SKU antes de modificar la cantidad, retornando 409 si existe duplicado o 400 si la cantidad es negativa, siguiendo los criterios de aceptación definidos en RF-01.\n\n## Pruebas\n\n**Supuesto explícito; revisar**\n\nSe ejecutan pruebas para validar que se retorne el código HTTP 409 ante solicitudes con SKU duplicado y el código 400 ante solicitudes con cantidad negativa, asegurando que la API cumple los criterios de aceptación sin autenticación ni operaciones fuera del alcance.\n\n## Requisitos y criterios de aceptación\n\n### P-01\n\nImplementar endpoints POST y PUT para crear/actualizar productos con validación de SKU único y cantidad no negativa, retornando códigos HTTP 409 y 400 respectivamente.\n\nCriterio: La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409. La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### P-02\n\nConfigurar la representación de recursos en formato JSON y persistencia en SQLite sin autenticación ni operaciones DELETE.\n\nCriterio: La API debe utilizar JSON como formato de representación de recursos y SQLite como base de datos. La API debe operar sin autenticación de usuarios ni procesamiento de pagos.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### P-03\n\nValidar integridad del SKU a nivel de aplicación antes de persistir en SQLite y retornar 200 para operaciones exitosas.\n\nCriterio: La API debe permitir crear, consultar y actualizar productos con SKU único, nombre y cantidad no negativa. La API debe devolver códigos HTTP 200 (OK) cuando el recurso fue actualizado o creado exitosamente.\n\nReferencias: RF-01\n\nDependencias: P-01\n\n### P-04\n\nEjecutar pruebas para validar errores de SKU duplicado y cantidad negativa sin incluir autenticación ni pagos.\n\nCriterio: La API debe incluir pruebas que validen los errores de SKU duplicado y cantidad negativa. La API debe operar sin autenticación de usuarios ni procesamiento de pagos.\n\nReferencias: RF-01\n\nDependencias: P-02\n\n### P-05\n\nDocumentar el uso de códigos HTTP 409 y 400 según las mejores prácticas RESTful.\n\nCriterio: La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409. La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods",
+        "https://learn.microsoft.com/azure/architecture/best-practices/api-implementation#handling-exceptions",
+        "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling",
+        "https://learn.microsoft.com/en-us/azure/well-architected/security/monitor-threats",
+        "https://learn.microsoft.com/azure/architecture/best-practices/api-design#implement-asynchronous-methods",
+        "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-implementation#provide-asynchronous-support-for-long-running-requests",
+        "https://learn.microsoft.com/azure/architecture/patterns/asynchronous-request-reply",
+        "https://learn.microsoft.com/bingmaps/rest-services/status-codes-and-error-handling#http-status-codes",
+        "https://learn.microsoft.com/rest/api/servicefabric/sfclient-status-and-error-codes",
+        "https://learn.microsoft.com/rest/api/servicefabric/sfclient-model-fabricerror"
+      ],
+      "errors": [],
+      "rounds": 1,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "confirmar"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "TASKS",
+      "draft": "# TASKS\n\n## Estrategia\n\n**Supuesto explícito; revisar**\n\nSe define la estrategia de implementación basada estrictamente en los requisitos funcionales RF-01 aprobados, enfocándose en la validación de SKU único y cantidad no negativa mediante códigos HTTP 409 y 400 respectivamente, sin extender el alcance a operaciones DELETE ni autenticación.\n\n## Requisitos y criterios de aceptación\n\n### T-01\n\nImplementar la lógica de validación para rechazar solicitudes con SKU duplicado retornando el código HTTP 409, siguiendo el criterio de aceptación del RF-01.\n\nCriterio: La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### T-02\n\nImplementar la lógica de validación para rechazar solicitudes con cantidad negativa retornando el código HTTP 400, siguiendo el criterio de aceptación del RF-01.\n\nCriterio: La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### T-03\n\nConfigurar la representación de recursos en formato JSON y persistencia en SQLite, alineado con los requisitos del RF-01.\n\nCriterio: La API debe utilizar JSON como formato de representación de recursos y SQLite como base de datos.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### T-04\n\nEjecutar pruebas para validar que se retorne el código HTTP 409 ante solicitudes con SKU duplicado y el código 400 ante solicitudes con cantidad negativa.\n\nCriterio: La API debe incluir pruebas que validen los errores de SKU duplicado y cantidad negativa.\n\nReferencias: RF-01\n\nDependencias: T-01, T-02\n\n### T-05\n\nDocumentar el uso de códigos HTTP 409 y 400 según las mejores prácticas RESTful documentadas en las referencias externas.\n\nCriterio: La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409. La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods",
+        "https://learn.microsoft.com/azure/architecture/best-practices/api-implementation#handling-exceptions",
+        "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling",
+        "https://learn.microsoft.com/en-us/azure/well-architected/security/monitor-threats",
+        "https://learn.microsoft.com/azure/architecture/best-practices/api-design#implement-asynchronous-methods",
+        "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-implementation#provide-asynchronous-support-for-long-running-requests",
+        "https://learn.microsoft.com/azure/architecture/patterns/asynchronous-request-reply",
+        "https://learn.microsoft.com/bingmaps/rest-services/status-codes-and-error-handling#http-status-codes",
+        "https://learn.microsoft.com/rest/api/servicefabric/sfclient-status-and-error-codes",
+        "https://learn.microsoft.com/rest/api/servicefabric/sfclient-model-fabricerror"
+      ],
+      "errors": [],
+      "rounds": 1,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "confirmar"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "publication",
+      "proposal": {
+        "repository": "Jommp/idea2spec",
+        "title": "Idea2Spec · 2f5f1c12c4a3422cbbe60e18c805aac5",
+        "body": "# SPEC\n\n## Problema\n\n**Supuesto explícito; revisar**\n\nSe requiere definir una API REST para gestionar el inventario de un almacén académico, enfocándose en la creación, consulta y actualización de productos sin autenticación ni pagos.\n\n## Alcance\n\n**Supuesto explícito; revisar**\n\nLa API debe soportar operaciones CRUD para productos con SKU único, nombre y cantidad no negativa, utilizando JSON como formato de representación y SQLite como base de datos.\n\n## Fuera de alcance\n\n**Supuesto explícito; revisar**\n\nNo se incluyen usuarios, autenticación, pagos ni operaciones de eliminación (DELETE) explícitamente solicitadas en la solicitud original.\n\n## No funcionales\n\n**Supuesto explícito; revisar**\n\nLa API debe devolver códigos HTTP 409 para SKU duplicado y 400 para cantidad negativa, siguiendo las mejores prácticas de diseño RESTful documentadas.\n\n## Supuestos\n\n**Supuesto explícito; revisar**\n\nSe asume que el cliente enviará solicitudes HTTP estándar con encabezados JSON y que la validación de integridad del SKU se realiza a nivel de aplicación antes de persistir en SQLite.\n\n## Fuente de alcance del usuario (sin ampliaciones del modelo)\n\nEspecifica una API REST de inventario para un almacén académico. Productos con SKU único, nombre y cantidad no negativa. Crear, consultar y ajustar existencias; rechazar SKU duplicado con 409 y cantidad negativa con 400. Sin usuarios ni pagos. JSON y SQLite, pruebas de esos errores.\n\n## Requisitos y criterios de aceptación\n\n### RF-01\n\nEspecifica una API REST de inventario para un almacén académico. Productos con SKU único, nombre y cantidad no negativa. Crear, consultar y ajustar existencias; rechazar SKU duplicado con 409 y cantidad negativa con 400. Sin usuarios ni pagos. JSON y SQLite, pruebas de esos errores.\n\nCriterio: La API debe permitir crear, consultar y actualizar productos con SKU único, nombre y cantidad no negativa.\nLa API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409.\nLa API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\nLa API debe utilizar JSON como formato de representación de recursos y SQLite como base de datos.\nLa API debe incluir pruebas que validen los errores de SKU duplicado y cantidad negativa.\nLa API debe operar sin autenticación de usuarios ni procesamiento de pagos.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n\n\n---\n\n# PLAN\n\n## Arquitectura\n\n**Supuesto explícito; revisar**\n\nSe define una arquitectura RESTful donde los endpoints POST y PUT gestionan la creación/actualización de productos, devolviendo códigos HTTP específicos (200 para éxito, 409 para SKU duplicado, 400 para cantidad negativa) según las mejores prácticas documentadas. La representación de recursos se codifica en JSON (`application/json`) y persistencia se realiza en SQLite, sin autenticación ni operaciones DELETE solicitadas.\n\n## Decisiones\n\n**Supuesto explícito; revisar**\n\nSe decide no incluir autenticación, usuarios ni pagos por estar fuera del alcance explícito. Se asume que la validación de integridad del SKU se realiza a nivel de aplicación antes de persistir en SQLite. Se propone devolver 204 (NO CONTENT) para operaciones exitosas sin cuerpo de respuesta, alineado con las referencias de Microsoft sobre DELETE y PATCH.\n\n## Dependencias\n\n**Supuesto explícito; revisar**\n\nLa implementación depende del requisito funcional RF-01 que establece el alcance de la API REST, los tipos de datos (SKU único, cantidad no negativa) y los códigos de error específicos (409, 400). No hay dependencias externas a este plan.\n\n## Implementación\n\n**Supuesto explícito; revisar**\n\nSe implementan endpoints para crear y consultar productos utilizando JSON como formato de entrada/salida. El endpoint de actualización debe validar la existencia del SKU antes de modificar la cantidad, retornando 409 si existe duplicado o 400 si la cantidad es negativa, siguiendo los criterios de aceptación definidos en RF-01.\n\n## Pruebas\n\n**Supuesto explícito; revisar**\n\nSe ejecutan pruebas para validar que se retorne el código HTTP 409 ante solicitudes con SKU duplicado y el código 400 ante solicitudes con cantidad negativa, asegurando que la API cumple los criterios de aceptación sin autenticación ni operaciones fuera del alcance.\n\n## Requisitos y criterios de aceptación\n\n### P-01\n\nImplementar endpoints POST y PUT para crear/actualizar productos con validación de SKU único y cantidad no negativa, retornando códigos HTTP 409 y 400 respectivamente.\n\nCriterio: La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409. La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### P-02\n\nConfigurar la representación de recursos en formato JSON y persistencia en SQLite sin autenticación ni operaciones DELETE.\n\nCriterio: La API debe utilizar JSON como formato de representación de recursos y SQLite como base de datos. La API debe operar sin autenticación de usuarios ni procesamiento de pagos.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### P-03\n\nValidar integridad del SKU a nivel de aplicación antes de persistir en SQLite y retornar 200 para operaciones exitosas.\n\nCriterio: La API debe permitir crear, consultar y actualizar productos con SKU único, nombre y cantidad no negativa. La API debe devolver códigos HTTP 200 (OK) cuando el recurso fue actualizado o creado exitosamente.\n\nReferencias: RF-01\n\nDependencias: P-01\n\n### P-04\n\nEjecutar pruebas para validar errores de SKU duplicado y cantidad negativa sin incluir autenticación ni pagos.\n\nCriterio: La API debe incluir pruebas que validen los errores de SKU duplicado y cantidad negativa. La API debe operar sin autenticación de usuarios ni procesamiento de pagos.\n\nReferencias: RF-01\n\nDependencias: P-02\n\n### P-05\n\nDocumentar el uso de códigos HTTP 409 y 400 según las mejores prácticas RESTful.\n\nCriterio: La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409. La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n\n\n---\n\n# TASKS\n\n## Estrategia\n\n**Supuesto explícito; revisar**\n\nSe define la estrategia de implementación basada estrictamente en los requisitos funcionales RF-01 aprobados, enfocándose en la validación de SKU único y cantidad no negativa mediante códigos HTTP 409 y 400 respectivamente, sin extender el alcance a operaciones DELETE ni autenticación.\n\n## Requisitos y criterios de aceptación\n\n### T-01\n\nImplementar la lógica de validación para rechazar solicitudes con SKU duplicado retornando el código HTTP 409, siguiendo el criterio de aceptación del RF-01.\n\nCriterio: La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### T-02\n\nImplementar la lógica de validación para rechazar solicitudes con cantidad negativa retornando el código HTTP 400, siguiendo el criterio de aceptación del RF-01.\n\nCriterio: La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### T-03\n\nConfigurar la representación de recursos en formato JSON y persistencia en SQLite, alineado con los requisitos del RF-01.\n\nCriterio: La API debe utilizar JSON como formato de representación de recursos y SQLite como base de datos.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### T-04\n\nEjecutar pruebas para validar que se retorne el código HTTP 409 ante solicitudes con SKU duplicado y el código 400 ante solicitudes con cantidad negativa.\n\nCriterio: La API debe incluir pruebas que validen los errores de SKU duplicado y cantidad negativa.\n\nReferencias: RF-01\n\nDependencias: T-01, T-02\n\n### T-05\n\nDocumentar el uso de códigos HTTP 409 y 400 según las mejores prácticas RESTful documentadas en las referencias externas.\n\nCriterio: La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409. La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+        "hash": "e1da4af7db1a9454b3f7efe00402875d151cd557cd2746b500c5f4966d1f1729"
+      },
+      "errors": [],
+      "message": "Aprobación de etapa NO autoriza publicación. Si no hay destino configurado, termina localmente.",
+      "actions": [
+        "publicar <hash>",
+        "local",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "local"
+    }
+  }
+]

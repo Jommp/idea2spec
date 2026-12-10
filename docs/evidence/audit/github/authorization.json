@@ -1,0 +1,12 @@
+{
+  "source": "explicit user authorization in conversation",
+  "decision": "approved one exact issue only",
+  "repository": "Jommp/idea2spec",
+  "proposal_sha256": "551f0cb07de1af21631581f651889e9ded0e78f2409e350db53393f11b0f0d5d",
+  "not_authorized": [
+    "push",
+    "tag unidad_4",
+    "LangSmith Cloud",
+    "additional issues"
+  ]
+}

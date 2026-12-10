@@ -1,0 +1,10 @@
+{
+  "type": "real_failure_diagnostic",
+  "service": "Microsoft Learn MCP",
+  "response_characters": 26283,
+  "reference_matches": 10,
+  "sensitive_detector_matches": 18,
+  "cause": "Escaped JSON quotes before @product.json and other filenames were interpreted as email local parts",
+  "correction": "Decode tool JSON results before filtering public text",
+  "raw_response": "not retained in public evidence"
+}

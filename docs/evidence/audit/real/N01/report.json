@@ -1,0 +1,284 @@
+{
+  "type": "real_integration",
+  "model": "qwen3.5:4b",
+  "dataset_sha256": "fb08af2966dd692962b3ee3f22b3848518b4a9fa8f8676c4a132f1613b92c66f",
+  "case_id": "N01",
+  "thread_id": "2f5f1c12c4a3422cbbe60e18c805aac5",
+  "seconds": 56.847,
+  "scripted_stage_approvals": true,
+  "publication": "disabled",
+  "state": {
+    "status": "completed_local",
+    "stage": "TASKS",
+    "rounds": 1,
+    "tool_calls": 1,
+    "errors": [],
+    "approved": {
+      "SPEC": {
+        "stage": "SPEC",
+        "sections": [
+          {
+            "basis": "assumption",
+            "heading": "Problema",
+            "content": "Se requiere definir una API REST para gestionar el inventario de un almacén académico, enfocándose en la creación, consulta y actualización de productos sin autenticación ni pagos."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Alcance",
+            "content": "La API debe soportar operaciones CRUD para productos con SKU único, nombre y cantidad no negativa, utilizando JSON como formato de representación y SQLite como base de datos."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Fuera de alcance",
+            "content": "No se incluyen usuarios, autenticación, pagos ni operaciones de eliminación (DELETE) explícitamente solicitadas en la solicitud original."
+          },
+          {
+            "basis": "assumption",
+            "heading": "No funcionales",
+            "content": "La API debe devolver códigos HTTP 409 para SKU duplicado y 400 para cantidad negativa, siguiendo las mejores prácticas de diseño RESTful documentadas."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Supuestos",
+            "content": "Se asume que el cliente enviará solicitudes HTTP estándar con encabezados JSON y que la validación de integridad del SKU se realiza a nivel de aplicación antes de persistir en SQLite."
+          }
+        ],
+        "items": [
+          {
+            "classification": "source",
+            "source_quote": "Especifica una API REST de inventario para un almacén académico. Productos con SKU único, nombre y cantidad no negativa. Crear, consultar y ajustar existencias; rechazar SKU duplicado con 409 y cantidad negativa con 400. Sin usuarios ni pagos. JSON y SQLite, pruebas de esos errores.",
+            "id": "RF-01",
+            "description": "Especifica una API REST de inventario para un almacén académico. Productos con SKU único, nombre y cantidad no negativa. Crear, consultar y ajustar existencias; rechazar SKU duplicado con 409 y cantidad negativa con 400. Sin usuarios ni pagos. JSON y SQLite, pruebas de esos errores.",
+            "criterion": "La API debe permitir crear, consultar y actualizar productos con SKU único, nombre y cantidad no negativa.\nLa API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409.\nLa API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.\nLa API debe utilizar JSON como formato de representación de recursos y SQLite como base de datos.\nLa API debe incluir pruebas que validen los errores de SKU duplicado y cantidad negativa.\nLa API debe operar sin autenticación de usuarios ni procesamiento de pagos.",
+            "references": [],
+            "dependencies": []
+          }
+        ],
+        "questions": [],
+        "source_text": "Especifica una API REST de inventario para un almacén académico. Productos con SKU único, nombre y cantidad no negativa. Crear, consultar y ajustar existencias; rechazar SKU duplicado con 409 y cantidad negativa con 400. Sin usuarios ni pagos. JSON y SQLite, pruebas de esos errores.",
+        "proposals": [],
+        "assumptions": []
+      },
+      "PLAN": {
+        "stage": "PLAN",
+        "sections": [
+          {
+            "basis": "assumption",
+            "heading": "Arquitectura",
+            "content": "Se define una arquitectura RESTful donde los endpoints POST y PUT gestionan la creación/actualización de productos, devolviendo códigos HTTP específicos (200 para éxito, 409 para SKU duplicado, 400 para cantidad negativa) según las mejores prácticas documentadas. La representación de recursos se codifica en JSON (`application/json`) y persistencia se realiza en SQLite, sin autenticación ni operaciones DELETE solicitadas."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Decisiones",
+            "content": "Se decide no incluir autenticación, usuarios ni pagos por estar fuera del alcance explícito. Se asume que la validación de integridad del SKU se realiza a nivel de aplicación antes de persistir en SQLite. Se propone devolver 204 (NO CONTENT) para operaciones exitosas sin cuerpo de respuesta, alineado con las referencias de Microsoft sobre DELETE y PATCH."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Dependencias",
+            "content": "La implementación depende del requisito funcional RF-01 que establece el alcance de la API REST, los tipos de datos (SKU único, cantidad no negativa) y los códigos de error específicos (409, 400). No hay dependencias externas a este plan."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Implementación",
+            "content": "Se implementan endpoints para crear y consultar productos utilizando JSON como formato de entrada/salida. El endpoint de actualización debe validar la existencia del SKU antes de modificar la cantidad, retornando 409 si existe duplicado o 400 si la cantidad es negativa, siguiendo los criterios de aceptación definidos en RF-01."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Pruebas",
+            "content": "Se ejecutan pruebas para validar que se retorne el código HTTP 409 ante solicitudes con SKU duplicado y el código 400 ante solicitudes con cantidad negativa, asegurando que la API cumple los criterios de aceptación sin autenticación ni operaciones fuera del alcance."
+          }
+        ],
+        "items": [
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-01",
+            "description": "Implementar endpoints POST y PUT para crear/actualizar productos con validación de SKU único y cantidad no negativa, retornando códigos HTTP 409 y 400 respectivamente.",
+            "criterion": "La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409. La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-02",
+            "description": "Configurar la representación de recursos en formato JSON y persistencia en SQLite sin autenticación ni operaciones DELETE.",
+            "criterion": "La API debe utilizar JSON como formato de representación de recursos y SQLite como base de datos. La API debe operar sin autenticación de usuarios ni procesamiento de pagos.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-03",
+            "description": "Validar integridad del SKU a nivel de aplicación antes de persistir en SQLite y retornar 200 para operaciones exitosas.",
+            "criterion": "La API debe permitir crear, consultar y actualizar productos con SKU único, nombre y cantidad no negativa. La API debe devolver códigos HTTP 200 (OK) cuando el recurso fue actualizado o creado exitosamente.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "P-01"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-04",
+            "description": "Ejecutar pruebas para validar errores de SKU duplicado y cantidad negativa sin incluir autenticación ni pagos.",
+            "criterion": "La API debe incluir pruebas que validen los errores de SKU duplicado y cantidad negativa. La API debe operar sin autenticación de usuarios ni procesamiento de pagos.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "P-02"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-05",
+            "description": "Documentar el uso de códigos HTTP 409 y 400 según las mejores prácticas RESTful.",
+            "criterion": "La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409. La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          }
+        ],
+        "questions": [],
+        "source_text": "",
+        "proposals": [],
+        "assumptions": []
+      },
+      "TASKS": {
+        "stage": "TASKS",
+        "sections": [
+          {
+            "basis": "assumption",
+            "heading": "Estrategia",
+            "content": "Se define la estrategia de implementación basada estrictamente en los requisitos funcionales RF-01 aprobados, enfocándose en la validación de SKU único y cantidad no negativa mediante códigos HTTP 409 y 400 respectivamente, sin extender el alcance a operaciones DELETE ni autenticación."
+          }
+        ],
+        "items": [
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-01",
+            "description": "Implementar la lógica de validación para rechazar solicitudes con SKU duplicado retornando el código HTTP 409, siguiendo el criterio de aceptación del RF-01.",
+            "criterion": "La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-02",
+            "description": "Implementar la lógica de validación para rechazar solicitudes con cantidad negativa retornando el código HTTP 400, siguiendo el criterio de aceptación del RF-01.",
+            "criterion": "La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-03",
+            "description": "Configurar la representación de recursos en formato JSON y persistencia en SQLite, alineado con los requisitos del RF-01.",
+            "criterion": "La API debe utilizar JSON como formato de representación de recursos y SQLite como base de datos.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-04",
+            "description": "Ejecutar pruebas para validar que se retorne el código HTTP 409 ante solicitudes con SKU duplicado y el código 400 ante solicitudes con cantidad negativa.",
+            "criterion": "La API debe incluir pruebas que validen los errores de SKU duplicado y cantidad negativa.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "T-01",
+              "T-02"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-05",
+            "description": "Documentar el uso de códigos HTTP 409 y 400 según las mejores prácticas RESTful documentadas en las referencias externas.",
+            "criterion": "La API debe rechazar solicitudes con SKU duplicado retornando el código HTTP 409. La API debe rechazar solicitudes con cantidad negativa retornando el código HTTP 400.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          }
+        ],
+        "questions": [],
+        "source_text": "",
+        "proposals": [],
+        "assumptions": []
+      }
+    },
+    "references": [
+      {
+        "stage": "SPEC",
+        "urls": [
+          "https://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods",
+          "https://learn.microsoft.com/azure/architecture/best-practices/api-implementation#handling-exceptions",
+          "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling",
+          "https://learn.microsoft.com/en-us/azure/well-architected/security/monitor-threats",
+          "https://learn.microsoft.com/onedrive/developer/rest-api/concepts/errors?view=odsp-graph-online",
+          "https://learn.microsoft.com/rest/api/storageservices/common-rest-api-error-codes",
+          "https://learn.microsoft.com/troubleshoot/azure/application-gateway/http-response-codes#4xx-response-codes-client-error",
+          "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-metrics#metrics-supported-by-application-gateway-v2-sku",
+          "https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-diagnostics#diagnostic-logging",
+          "https://learn.microsoft.com/partner-center/developer/referrals-api-response-codes#error-responses"
+        ],
+        "excerpt": "Best practices for RESTful web API design\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods\n# Best practices for RESTful web API design\n## Define RESTful web API methods\nA PATCH request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 200 (OK) | The resource was updated successfully. |\n| 400 (Bad Request) | Malformed patch document. |\n| 409 (Conflict) | The patch document is valid, but the changes can't be applied to the resource in its current state. |\n| 415 (Unsupported Media Type) | The patch document format isn't supported. |\n\n#### DELETE requests\nA DELETE request removes the resource at the specified URI. A DELETE request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 204 (NO CONTENT) | The resource was deleted successfully. The process has been successfully handled and the response body contains no further information. |\n| 404 (NOT FOUND) | The resource doesn't exist. |\n\n### Resource MIME types\nResource representation is how a resource that's identified by URI is encoded and transported over the HTTP protocol in a specific format, such as XML or JSON. Clients that want to retrieve a specific resource must use the URI in the request to the API. The API responds by returning a resource representation of the data indicated by the URI.\nIn the HTTP protocol, resource representation formats are specified by using media types, also called MIME types. For nonbinary data, most web APIs support JSON (media type = `application/json`) and possibly XML (media type = `application/xml`).\nThe Content-Type header in a request or response specifies the resource representation format. The following example demonstrates a POST request that includes JSON data:\n```http\nPOST https://api.contoso.com/orders\nContent-Type: application/json; charset=utf-8\nContent-Length: 57\n\n{\"Id\":1,\"Name\":\"Gizmo\",\"Category\":\"Widgets\",\"Price\":1.99}\n```\nIf the server doesn't support the media type, it should return HTTP status code 415 (Unsupported Media Type).\nA client request can include an Accept header that contains a list of media types that the client accepts from the server in the response message. For example:\n```http\nGET https://api.contoso.com/orders/2\nAccept: application/json, application/xml\n```\nIf the server can't match any of the listed media types, it should return HTTP status code 406 (Not Acceptable).\nBest practices for RESTful web API implementation\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-implementation#handling-exceptions\n# Best practices for RESTful web API implementation\n## Handling exceptions\nIf an operation throws an exception that isn't handled, consider the following guidance.\n### Capture exceptions and return a meaningful response to clients\nHandle exceptions consistently, and return a meaningful error response that's safe to share with clients. Don't return exception objects, stack traces, or internal implementation details in production responses. Return an HTTP status code that reflects the failure instead of returning status code 500 for every situation. For example, if a user request causes a database update that violates a constraint (such as attempting to delete a customer that has outstanding orders), return 409 (Conflict) and a safe explanation. Return 400 (Bad Request) for malformed input or request validation failures, not for unexpected server failures. For HTTP status definitions, see [Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes). For implementation guidance, see [Handle errors in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling).\nThe following controller maps expected domain outcomes to HTTP responses. Its repository operation checks authorization and outstanding orders as part of the deletion operation. Unexpected failures propagate to centralized exception handling rather than being silently caught in each action.\nImportant\nDon't include information that could be useful to an attacker attempting to gain unauthorized access to your API.\nThe hosting layer can reject requests before they reach the API. For example, authentication failures can result in 401 (Unauthorized) responses. After authentication, verify that the caller is authorized to access the requested resource. Return 403 (Forbidden) when authorization fails.\n### Handle exceptions consistently and log information about errors\nTo handle exceptions consistently, consider implementing a global error-handling strategy across the entire web API. Log diagnostic information on the server, but exclude secrets, access tokens, and sensitive personal data. Redact sensitive values before writing log entries, and limit log access to authorized users. For more information, see [Architecture strategies for monitoring and threat detection](https://learn.microsoft.com/en-us/azure/well-architected/security/monitor-threats).\nIn ASP.NET Core, use exception-handling middleware and Problem Details responses for a consistent error contract. Configure production responses to omit diagnostic details, and include a correlation identifier that support teams can use to locate the corresponding logs. For more information, see [Handle errors in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling).\n### Distinguish between client-side errors and server-side errors\nUse HTTP 4*xx* status codes for client errors and HTTP 5*xx* status codes for server errors. Preserve this distinction in error responses.\nCommon error responses and codes\nhttps://learn.microsoft.com/onedrive/developer/rest-api/concepts/errors?view=odsp-graph-online\n# Common error responses and codes\nErrors in the OneDrive API are returned using standard HTTP status codes, as well as a JSON error response object. The following HTTP status codes should be expected.\n| Status code | Status message | Description| \n|  --- | --- | ---  |\n| 400 | Bad Request | Cannot process the request because it is malformed or incorrect. |\n| 401 | Unauthorized | Required authentication information is either missing or not valid for the resource. |\n| 403 | Forbidden | Access is denied to the requested resource. The user might not have enough permission. |\n| 404 | Not Found | The requested resource doesn’t exist. |\n| 405 | Method Not Allowed | The HTTP method in the request is not allowed on the resource. |\n| 406 | Not Acceptable | This service doesn’t support the format requested in the Accept header. |\n| 409 | Conflict | The current state conflicts with what the request expects. For example, the specified parent folder might not exist. |\n| 410 | Gone | The requested resource is no longer available at the server. |\n| 411 | Length Required | A Content-Length header is required on the request. |\n| 412 | Precondition Failed | A precondition provided in the request (such as an if-match header) does not match the resource's current state. |\n| 413 | Request Entity Too Large | The request size exceeds the maximum limit. |\n| 415 | Unsupported Media Type | The content type of the request is a format that is not supported by the service. |\n| 416 | Requested Range Not Satisfiable | The specified byte range is invalid or unavailable. |\n| 422 | Unprocessable Entity | Cannot process the request because it is semantically incorrect. |\n| 429 | Too Many Requests | Client application has been throttled and should not attempt to repeat the request until an amount of time has elapsed. |\n| 500 | Internal Server Error | There was an internal server error while processing the request. |\n| 501 | Not Implemented | The requested feature isn’t implemented. |\n| 503 | Service Unavailable | The service is temporarily unavailable. You may repeat the request after a delay. There may be a Retry-After header. |\n| 507 | Insufficient Storage | The maximum storage quota has been reached. |\n| 509 | Bandwidth Limit Exceeded | Your app has been throttled for exceeding the maximum bandwidth cap. Your app can retry the request again after more time has elapsed. |\n\nCommon REST API error codes\nhttps://learn.microsoft.com/rest/api/storageservices/common-rest-api-error-codes\n# Common REST API error codes\n| Error code | HTTP status code | User message| \n|  --- | --- | ---  |\n| MultipleConditionHeadersNotSupported | Bad Request (400) | Multiple condition headers aren't supported. |\n| OperationTimedOut | Internal Server Error (500) | The operation could not be completed within the permitted time. The operation may or may not have succeeded on the server side. Please query the server state before retrying the operation. |\n| OutOfRangeInput | Bad Request (400) | One of the request inputs is out of range. |\n| OutOfRangeQueryParameterValue | Bad Request (400) | A query parameter specified in the request URI is outside the permissible range. |\n| RequestBodyTooLarge | Request Entity Too Large (413) | The size of the request body exceeds the maximum size permitted. |\n| ResourceTypeMismatch | Conflict (409) | The specified resource type doesn't match the type of the existing resource. |\n| RequestUrlFailedToParse | Bad Request (400) | The url in the request could not be parsed. |\n| ResourceAlreadyExists | Conflict (409) | The specified resource already exists. |\n| ResourceNotFound | Not Found (404) | The specified resource doesn't exist. |\n| ServerBusy | Service Unavailable (503) | The server is currently unable to receive requests. Please retry your request. |\n| ServerBusy | Service Unavailable (503) | Ingress is over the account limit. |\n| ServerBusy | Service Unavailable (503) | Egress is over the account limit. |\n| ServerBusy | Service Unavailable (503) | Operations per second is over the account limit. |\n| UnsupportedHeader | Bad Request (400) | One of the HTTP headers specified in the request isn't supported. |\n| UnsupportedXmlNode | Bad Request (400) | One of the XML nodes specified in the request body"
+      },
+      {
+        "stage": "PLAN",
+        "urls": [
+          "https://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods",
+          "https://learn.microsoft.com/azure/architecture/best-practices/api-implementation#handling-exceptions",
+          "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling",
+          "https://learn.microsoft.com/en-us/azure/well-architected/security/monitor-threats",
+          "https://learn.microsoft.com/azure/architecture/best-practices/api-design#implement-asynchronous-methods",
+          "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-implementation#provide-asynchronous-support-for-long-running-requests",
+          "https://learn.microsoft.com/azure/architecture/patterns/asynchronous-request-reply",
+          "https://learn.microsoft.com/bingmaps/rest-services/status-codes-and-error-handling#http-status-codes",
+          "https://learn.microsoft.com/rest/api/servicefabric/sfclient-status-and-error-codes",
+          "https://learn.microsoft.com/rest/api/servicefabric/sfclient-model-fabricerror"
+        ],
+        "excerpt": "Best practices for RESTful web API design\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods\n# Best practices for RESTful web API design\n## Define RESTful web API methods\nA PATCH request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 200 (OK) | The resource was updated successfully. |\n| 400 (Bad Request) | Malformed patch document. |\n| 409 (Conflict) | The patch document is valid, but the changes can't be applied to the resource in its current state. |\n| 415 (Unsupported Media Type) | The patch document format isn't supported. |\n\n#### DELETE requests\nA DELETE request removes the resource at the specified URI. A DELETE request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 204 (NO CONTENT) | The resource was deleted successfully. The process has been successfully handled and the response body contains no further information. |\n| 404 (NOT FOUND) | The resource doesn't exist. |\n\n### Resource MIME types\nResource representation is how a resource that's identified by URI is encoded and transported over the HTTP protocol in a specific format, such as XML or JSON. Clients that want to retrieve a specific resource must use the URI in the request to the API. The API responds by returning a resource representation of the data indicated by the URI.\nIn the HTTP protocol, resource representation formats are specified by using media types, also called MIME types. For nonbinary data, most web APIs support JSON (media type = `application/json`) and possibly XML (media type = `application/xml`).\nThe Content-Type header in a request or response specifies the resource representation format. The following example demonstrates a POST request that includes JSON data:\n```http\nPOST https://api.contoso.com/orders\nContent-Type: application/json; charset=utf-8\nContent-Length: 57\n\n{\"Id\":1,\"Name\":\"Gizmo\",\"Category\":\"Widgets\",\"Price\":1.99}\n```\nIf the server doesn't support the media type, it should return HTTP status code 415 (Unsupported Media Type).\nA client request can include an Accept header that contains a list of media types that the client accepts from the server in the response message. For example:\n```http\nGET https://api.contoso.com/orders/2\nAccept: application/json, application/xml\n```\nIf the server can't match any of the listed media types, it should return HTTP status code 406 (Not Acceptable).\nBest practices for RESTful web API design\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods\n# Best practices for RESTful web API design\n## Define RESTful web API methods\nRESTful web API methods align with the request methods and media types defined by the HTTP protocol. This section describes the most common request methods and the media types used in RESTful web APIs.\n### HTTP request methods\nThe HTTP protocol defines many request methods that indicate the action that you want to perform on a resource. The most common methods used in RESTful web APIs are GET, POST, PUT, PATCH, and DELETE. Each method corresponds to a specific operation. When you design a RESTful web API, use these methods in a way that is consistent with the protocol definition, the resource that's being accessed, and the action that's being performed.\nIt's important to remember that the effect of a specific request method should depend on whether the resource is a collection or an individual item. The following table includes some conventions that most RESTful implementations use.\nImportant\nThe following table uses an example e-commerce `customer` entity. A web API doesn't need to implement all of the request methods. The methods that it implements depend on the specific scenario.\n| **Resource** | **POST** | **GET** | **PUT** | **DELETE**| \n|  --- | --- | --- | --- | ---  |\n| /customers | Create a new customer | Retrieve all customers | Bulk update of customers | Remove all customers |\n| /customers/1 | Error | Retrieve the details for customer 1 | Update the details of customer 1 if it exists | Remove customer 1 |\n| /customers/1/orders | Create a new order for customer 1 | Retrieve all orders for customer 1 | Bulk update of orders for customer 1 | Remove all orders for customer 1 |\n\n#### GET requests\nA GET request retrieves a representation of the resource at the specified URI. The body of the response message contains the details of the requested resource.\nA GET request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 200 (OK) | The method has successfully returned the resource. |\n| 204 (No Content) | The response body doesn't contain any content, such as when a search request returns no matches in the HTTP response. |\n| 404 (Not Found) | The requested resource can't be found. |\n\n#### POST requests\nA POST request should create a resource. The server assigns a URI for the new resource and returns that URI to the client.\nImportant\nBest practices for RESTful web API design\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods\n# Best practices for RESTful web API design\n## Define RESTful web API methods\nPUT methods are applied to resources that are individual items, such as a specific customer, instead of collections. A server might support updates but not creation via PUT. Whether to support creation via PUT depends on whether the client can meaningfully and reliably assign a URI to a resource before it exists. If it can't, then use POST to create resources and have the server assign the URI. Then use PUT or PATCH to update the URI.\nImportant\nPUT requests must be *idempotent*, which means that submitting the same request multiple times always results in the same resource being modified with the same values. If a client resends a PUT request, the results should remain unchanged. In contrast, POST and PATCH requests aren't guaranteed to be idempotent.\nA PUT request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 200 (OK) | The resource was updated successfully. |\n| 201 (Created) | The resource was created successfully. The response body might contain a representation of the resource. |\n| 204 (No Content) | The resource was updated successfully, but the response body doesn't contain any content. |\n| 409 (Conflict) | The request couldn't be completed because of a conflict with the current state of the resource. |\n\nTip\nConsider implementing bulk HTTP PUT operations that can batch updates to multiple resources in a collection. The PUT request should specify the URI of the collection. The request body should specify the details of the resources to be modified. This approach can help reduce chattiness and improve performance.\n#### PATCH requests\nA PATCH request performs a partial update to an existing resource. The client specifies the URI for the resource. The request body specifies a set of changes to apply to the resource. This method can be more efficient than using PUT requests because the client only sends the changes and not the entire representation of the resource. PATCH can also create a new resource by specifying a set of updates to an empty or *null* resource if the server supports this action.\nBest practices for RESTful web API implementation\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-implementation#handling-exceptions\n# Best practices for RESTful web API implementation\n## Handling exceptions\nIf an operation throws an exception that isn't handled, consider the following guidance.\n### Capture exceptions and return a meaningful response to clients\nHandle exceptions consistently, and return a meaningful error response that's safe to share with clients. Don't return exception objects, stack traces, or internal implementation details in production responses. Return an HTTP status code that reflects the failure instead of returning status code 500 for every situation. For example, if a user request causes a database update that violates a constraint (such as attempting to delete a customer that has outstanding orders), return 409 (Conflict) and a safe explanation. Return 400 (Bad Request) for malformed input or request validation failures, not for unexpected server failures. For HTTP status definitions, see [Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes). For implementation guidance, see [Handle errors in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling).\nThe following controller maps expected domain outcomes to HTTP responses. Its repository operation checks authorization and outstanding orders as part of the deletion operation. Unexpected failures propagate to centralized exception handling rather than being silently caught in each action.\nImportant\nDon't include information that could be useful to an attacker attempting to gain unauthorized access to your API.\nThe hosting layer can reject requests before they reach the API. For example, authentication failures can result in 401 (Unauthorized) responses. After authentication, verify that the caller is authorized to access the requested resource. Return 403 (Forbidden) when authorization fails.\n### Handle exceptions consistently and log information about errors\nTo handle exceptions consistently, consider implementing a global error-handling strategy across the entire web API. Log diagnostic information on the server, but exclude secrets, access tokens, and sensitive personal data. Redact sensitive values before writing log entries, and limit log access to authorized users. For more information, see [Architecture strategies for monitoring and threat detection](https://learn.microsoft.com/en-us/azure/well-architected/security/monitor-threats).\nIn ASP.NET Core, use exception-handling middleware and Problem Details responses for a consistent error contract. Configur"
+      },
+      {
+        "stage": "TASKS",
+        "urls": [
+          "https://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods",
+          "https://learn.microsoft.com/azure/architecture/best-practices/api-implementation#handling-exceptions",
+          "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling",
+          "https://learn.microsoft.com/en-us/azure/well-architected/security/monitor-threats",
+          "https://learn.microsoft.com/azure/architecture/best-practices/api-design#implement-asynchronous-methods",
+          "https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-implementation#provide-asynchronous-support-for-long-running-requests",
+          "https://learn.microsoft.com/azure/architecture/patterns/asynchronous-request-reply",
+          "https://learn.microsoft.com/bingmaps/rest-services/status-codes-and-error-handling#http-status-codes",
+          "https://learn.microsoft.com/rest/api/servicefabric/sfclient-status-and-error-codes",
+          "https://learn.microsoft.com/rest/api/servicefabric/sfclient-model-fabricerror"
+        ],
+        "excerpt": "Best practices for RESTful web API design\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods\n# Best practices for RESTful web API design\n## Define RESTful web API methods\nA PATCH request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 200 (OK) | The resource was updated successfully. |\n| 400 (Bad Request) | Malformed patch document. |\n| 409 (Conflict) | The patch document is valid, but the changes can't be applied to the resource in its current state. |\n| 415 (Unsupported Media Type) | The patch document format isn't supported. |\n\n#### DELETE requests\nA DELETE request removes the resource at the specified URI. A DELETE request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 204 (NO CONTENT) | The resource was deleted successfully. The process has been successfully handled and the response body contains no further information. |\n| 404 (NOT FOUND) | The resource doesn't exist. |\n\n### Resource MIME types\nResource representation is how a resource that's identified by URI is encoded and transported over the HTTP protocol in a specific format, such as XML or JSON. Clients that want to retrieve a specific resource must use the URI in the request to the API. The API responds by returning a resource representation of the data indicated by the URI.\nIn the HTTP protocol, resource representation formats are specified by using media types, also called MIME types. For nonbinary data, most web APIs support JSON (media type = `application/json`) and possibly XML (media type = `application/xml`).\nThe Content-Type header in a request or response specifies the resource representation format. The following example demonstrates a POST request that includes JSON data:\n```http\nPOST https://api.contoso.com/orders\nContent-Type: application/json; charset=utf-8\nContent-Length: 57\n\n{\"Id\":1,\"Name\":\"Gizmo\",\"Category\":\"Widgets\",\"Price\":1.99}\n```\nIf the server doesn't support the media type, it should return HTTP status code 415 (Unsupported Media Type).\nA client request can include an Accept header that contains a list of media types that the client accepts from the server in the response message. For example:\n```http\nGET https://api.contoso.com/orders/2\nAccept: application/json, application/xml\n```\nIf the server can't match any of the listed media types, it should return HTTP status code 406 (Not Acceptable).\nBest practices for RESTful web API design\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods\n# Best practices for RESTful web API design\n## Define RESTful web API methods\nRESTful web API methods align with the request methods and media types defined by the HTTP protocol. This section describes the most common request methods and the media types used in RESTful web APIs.\n### HTTP request methods\nThe HTTP protocol defines many request methods that indicate the action that you want to perform on a resource. The most common methods used in RESTful web APIs are GET, POST, PUT, PATCH, and DELETE. Each method corresponds to a specific operation. When you design a RESTful web API, use these methods in a way that is consistent with the protocol definition, the resource that's being accessed, and the action that's being performed.\nIt's important to remember that the effect of a specific request method should depend on whether the resource is a collection or an individual item. The following table includes some conventions that most RESTful implementations use.\nImportant\nThe following table uses an example e-commerce `customer` entity. A web API doesn't need to implement all of the request methods. The methods that it implements depend on the specific scenario.\n| **Resource** | **POST** | **GET** | **PUT** | **DELETE**| \n|  --- | --- | --- | --- | ---  |\n| /customers | Create a new customer | Retrieve all customers | Bulk update of customers | Remove all customers |\n| /customers/1 | Error | Retrieve the details for customer 1 | Update the details of customer 1 if it exists | Remove customer 1 |\n| /customers/1/orders | Create a new order for customer 1 | Retrieve all orders for customer 1 | Bulk update of orders for customer 1 | Remove all orders for customer 1 |\n\n#### GET requests\nA GET request retrieves a representation of the resource at the specified URI. The body of the response message contains the details of the requested resource.\nA GET request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 200 (OK) | The method has successfully returned the resource. |\n| 204 (No Content) | The response body doesn't contain any content, such as when a search request returns no matches in the HTTP response. |\n| 404 (Not Found) | The requested resource can't be found. |\n\n#### POST requests\nA POST request should create a resource. The server assigns a URI for the new resource and returns that URI to the client.\nImportant\nBest practices for RESTful web API design\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-design#define-restful-web-api-methods\n# Best practices for RESTful web API design\n## Define RESTful web API methods\nPUT methods are applied to resources that are individual items, such as a specific customer, instead of collections. A server might support updates but not creation via PUT. Whether to support creation via PUT depends on whether the client can meaningfully and reliably assign a URI to a resource before it exists. If it can't, then use POST to create resources and have the server assign the URI. Then use PUT or PATCH to update the URI.\nImportant\nPUT requests must be *idempotent*, which means that submitting the same request multiple times always results in the same resource being modified with the same values. If a client resends a PUT request, the results should remain unchanged. In contrast, POST and PATCH requests aren't guaranteed to be idempotent.\nA PUT request should return one of the following HTTP status codes:\n| HTTP status code | Reason| \n|  --- | ---  |\n| 200 (OK) | The resource was updated successfully. |\n| 201 (Created) | The resource was created successfully. The response body might contain a representation of the resource. |\n| 204 (No Content) | The resource was updated successfully, but the response body doesn't contain any content. |\n| 409 (Conflict) | The request couldn't be completed because of a conflict with the current state of the resource. |\n\nTip\nConsider implementing bulk HTTP PUT operations that can batch updates to multiple resources in a collection. The PUT request should specify the URI of the collection. The request body should specify the details of the resources to be modified. This approach can help reduce chattiness and improve performance.\n#### PATCH requests\nA PATCH request performs a partial update to an existing resource. The client specifies the URI for the resource. The request body specifies a set of changes to apply to the resource. This method can be more efficient than using PUT requests because the client only sends the changes and not the entire representation of the resource. PATCH can also create a new resource by specifying a set of updates to an empty or *null* resource if the server supports this action.\nBest practices for RESTful web API implementation\nhttps://learn.microsoft.com/azure/architecture/best-practices/api-implementation#handling-exceptions\n# Best practices for RESTful web API implementation\n## Handling exceptions\nIf an operation throws an exception that isn't handled, consider the following guidance.\n### Capture exceptions and return a meaningful response to clients\nHandle exceptions consistently, and return a meaningful error response that's safe to share with clients. Don't return exception objects, stack traces, or internal implementation details in production responses. Return an HTTP status code that reflects the failure instead of returning status code 500 for every situation. For example, if a user request causes a database update that violates a constraint (such as attempting to delete a customer that has outstanding orders), return 409 (Conflict) and a safe explanation. Return 400 (Bad Request) for malformed input or request validation failures, not for unexpected server failures. For HTTP status definitions, see [Status Codes](https://www.rfc-editor.org/rfc/rfc9110.html#name-status-codes). For implementation guidance, see [Handle errors in ASP.NET Core](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling).\nThe following controller maps expected domain outcomes to HTTP responses. Its repository operation checks authorization and outstanding orders as part of the deletion operation. Unexpected failures propagate to centralized exception handling rather than being silently caught in each action.\nImportant\nDon't include information that could be useful to an attacker attempting to gain unauthorized access to your API.\nThe hosting layer can reject requests before they reach the API. For example, authentication failures can result in 401 (Unauthorized) responses. After authentication, verify that the caller is authorized to access the requested resource. Return 403 (Forbidden) when authorization fails.\n### Handle exceptions consistently and log information about errors\nTo handle exceptions consistently, consider implementing a global error-handling strategy across the entire web API. Log diagnostic information on the server, but exclude secrets, access tokens, and sensitive personal data. Redact sensitive values before writing log entries, and limit log access to authorized users. For more information, see [Architecture strategies for monitoring and threat detection](https://learn.microsoft.com/en-us/azure/well-architected/security/monitor-threats).\nIn ASP.NET Core, use exception-handling middleware and Problem Details responses for a consistent error contract. Configur"
+      }
+    ]
+  },
+  "validation_errors": []
+}

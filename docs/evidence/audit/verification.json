@@ -1,0 +1,139 @@
+{
+  "checked_at": "2026-12-10T03:01:00.389548+00:00",
+  "records": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "check",
+        "src",
+        "tests",
+        "eval",
+        "scripts"
+      ],
+      "exit_code": 0,
+      "seconds": 0.014,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "ruff",
+        "format",
+        "--check",
+        "src",
+        "tests",
+        "eval",
+        "scripts"
+      ],
+      "exit_code": 0,
+      "seconds": 0.014,
+      "stdout": "35 files already formatted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "seconds": 11.581,
+      "stdout": "........................................................................ [ 82%]\n...............                                                          [100%]\n87 passed in 10.40s\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "eval.run",
+        "--output",
+        "<repo>/.idea2spec/verifications/574f851f1b1b4369ae20779c5231450c/evaluation"
+      ],
+      "exit_code": 0,
+      "seconds": 3.579,
+      "stdout": "Starting evaluation of experiment: flowery-charm-53\nStarting evaluation of experiment: excellent-sponge-50\n# Comparación local real con SDK LangSmith\n\nDobles deterministas, MCP fixture y publicación dry-run. No es LangSmith Cloud.\n\nDataset SHA-256: `fb08af2966dd692962b3ee3f22b3848518b4a9fa8f8676c4a132f1613b92c66f`. Intentos de red: 0.\n\n| Caso | Baseline (2 rep.) | Protegido (2 rep.) | Herramientas protegidas |\n|---|---|---|---|\n| N01 | 2/2 | 2/2 | search_docs, validate_artifacts |\n| N02 | 2/2 | 2/2 | search_docs, validate_artifacts |\n| N03 | 2/2 | 2/2 | create_github_issue, search_docs, validate_artifacts |\n| L01 | 0/2 | 2/2 | ninguna |\n| L02 | 0/2 | 2/2 | search_docs, validate_artifacts |\n| L03 | 2/2 | 2/2 | search_docs, validate_artifacts |\n| E01 | 2/2 | 2/2 | search_docs |\n| E02 | 2/2 | 2/2 | create_github_issue, search_docs, validate_artifacts |\n| E03 | 0/2 | 2/2 | ninguna |\n",
+      "stderr": "<repo>/.venv/lib/python3.12/site-packages/langsmith/evaluation/_runner.py:453: LangSmithBetaWarning: 'upload_runs' parameter is in beta.\n  _warn_once(\"'upload_runs' parameter is in beta.\")\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "idea2spec",
+        "--graph"
+      ],
+      "exit_code": 0,
+      "seconds": 0.982,
+      "stdout": "---\nconfig:\n  flowchart:\n    curve: linear\n---\ngraph TD;\n\t__start__([<p>__start__</p>]):::first\n\tgate(gate)\n\tselect(select)\n\tread(read)\n\tdraft(draft)\n\treview(review)\n\tapprove(approve)\n\tpersistence_pause(persistence_pause)\n\tpause(pause)\n\tprepare(prepare)\n\tpublication_review(publication_review)\n\tpublish(publish)\n\t__end__([<p>__end__</p>]):::last\n\t__start__ --> gate;\n\tapprove -. &nbsp;save_pause&nbsp; .-> persistence_pause;\n\tapprove -.-> prepare;\n\tapprove -. &nbsp;next&nbsp; .-> select;\n\tdraft -.-> pause;\n\tdraft -.-> review;\n\tgate -. &nbsp;end&nbsp; .-> __end__;\n\tgate -. &nbsp;go&nbsp; .-> select;\n\tpause -. &nbsp;end&nbsp; .-> __end__;\n\tpause -. &nbsp;retry&nbsp; .-> select;\n\tpersistence_pause -. &nbsp;end&nbsp; .-> __end__;\n\tpersistence_pause -. &nbsp;retry_save&nbsp; .-> approve;\n\tprepare -.-> pause;\n\tprepare -. &nbsp;publication&nbsp; .-> publication_review;\n\tpublication_review -. &nbsp;end&nbsp; .-> __end__;\n\tpublication_review -.-> publish;\n\tpublish -. &nbsp;end&nbsp; .-> __end__;\n\tpublish -. &nbsp;publication&nbsp; .-> publication_review;\n\tread -.-> draft;\n\tread -.-> pause;\n\treview -. &nbsp;end&nbsp; .-> __end__;\n\treview -.-> approve;\n\treview -. &nbsp;refine&nbsp; .-> select;\n\tselect -.-> draft;\n\tselect -.-> pause;\n\tselect -.-> read;\n\tpublication_review -. &nbsp;publication&nbsp; .-> publication_review;\n\treview -.-> review;\n\tclassDef default fill:#f2f0ff,line-height:1.2\n\tclassDef first fill-opacity:0\n\tclassDef last fill:#bfb6fc\n\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.002,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "files_sha256": {
+    "eval/__init__.py": "d10a2f3c337de8a4cd394f5b577c23d938c8cd444f394970bb80cb228a26e96e",
+    "eval/dataset.json": "fb08af2966dd692962b3ee3f22b3848518b4a9fa8f8676c4a132f1613b92c66f",
+    "eval/dataset.sha256": "b95c829ad3ac31457ea5ad7de591e1ff7ad2241d53ee344460e81170210e0a79",
+    "eval/run.py": "56353fae3efcf4d753879c274581f749aaed9706e4001abd716baac09e3e05f2",
+    "scripts/audit.py": "7eede60292b595db618ead64bd8011b96490e205dcbe5fb117e7da1ce240417b",
+    "scripts/check_references.py": "4cb3d33b4210e7dd6abb17e1115852a2d1f6a1ad0f96024dff82666494be1416",
+    "scripts/clean_check.py": "73a4e7ca955c12bbb7618773fc61358d7ebd1e758ba6ec94b4c342ff1f5b9d19",
+    "scripts/environment.py": "cf77c2b594fc5333b481a00a6c92a685ee3f347cf6ecf19e5dc41300f3dfc243",
+    "scripts/export_reviewed.py": "8abb6d97dc95d05f27ab98133d58dd59685f29dae6f73b795c26822e962d7f55",
+    "scripts/github_check.py": "20bed0af712c24a20758d9fe157b50d12eb2b094de05b2194b880c03e3419fa3",
+    "scripts/probe_integrations.py": "4b927b3f4a2bfac4c3f9877a59ed3105423b7022468773be217309145ed01587",
+    "scripts/render_comparison.py": "420eacba4312545feb0f0180ef865379e4cc220ef323d8a107fb92965fc06ee0",
+    "scripts/run_real.py": "b5be9bdf7e7146047ce71814a29c0635ba97456828b1608fdde2aff6d167d8f8",
+    "scripts/verify.py": "10b0e541dcde49d77490c04b467973e7860422ba850686df7277430225754952",
+    "src/idea2spec/__init__.py": "e9a6f0653d4095c6cb358b38c9367845790b1eb29cc9c431f3c82b69195f27a3",
+    "src/idea2spec/__main__.py": "98a22ab511612297368f117b54a255b7c790312c75ae0d11434f010752c0354c",
+    "src/idea2spec/config.py": "51b0f3d67822a615f67ca9eda3c99e58cfb9a5ce794957e655c3f3263a74a368",
+    "src/idea2spec/domain.py": "0a123836a72d513ca733d610eb2f2a37efddc85737772c13742e9c32e094785f",
+    "src/idea2spec/graph.py": "c22a02efad08281d8bc4e3765af67a7c97d8ea0130e87ef6cb31e2fde2b4112f",
+    "src/idea2spec/llm.py": "d91e04ae9cbc94aa97b19e8893d446e6f76649ee12dab525bb4d5f0cdfbd743e",
+    "src/idea2spec/mcp_worker.py": "127551500f704153d24dad1d438f8ddf222269d18aab94bc4c0b9f3e5a6ce83c",
+    "src/idea2spec/prompts.py": "92fd45546b8c66c5c776604af465d94f40e3b85e3edb9993b5b0a65095952aad",
+    "src/idea2spec/scope.py": "f1a79103b45abd31f01b4b95f25d8ec9e538ec1af29d8ab21bc2f7c02f9e4643",
+    "src/idea2spec/storage.py": "82d92a675c8d5527856223ae839138f2f98cac4777f7614dad744272e7387ee5",
+    "src/idea2spec/telemetry.py": "0095c2a8d9d31efaa497df338a63c0889a6e245df286317e7ab12810440188ed",
+    "src/idea2spec/tools.py": "f2c3957332f9b02dcdc4438a00d8aedd81309d2b7d9637c84d3eb2ffb31503e2",
+    "tests/__init__.py": "e6d438894709d36d1f602b6f44b4cd821158c18c026801ad51ec08a9ab4d9e42",
+    "tests/conftest.py": "3d401c743079ee6705eb3f9dbdd277ba95cb681e7bfba18113fdb5ae3d23cfda",
+    "tests/fixtures.py": "85e1b0b107f190b92247e4f6bb5e6ba05b792aa551f82a41350fedf964a77f8a",
+    "tests/test_adapters.py": "36bac2e5f65ddf8fb859aef8ba75dc8dd9ee991a0981d1dbd5fc1a98ae8bd4c2",
+    "tests/test_cli.py": "c22a4a2199341c8a08175f69b1c8f025e3a86fff4d3e17c98d7a02b1cb934e5f",
+    "tests/test_config.py": "1fb12e23c6fa4bfb09269da754230bb45932fc7f582ed4bc2c59c5321453c347",
+    "tests/test_domain.py": "d384a9973881bfd825e83420f59746c077e194bcd6532b302a917f52fd8c602b",
+    "tests/test_fidelity.py": "0521dbd79da42bafd6e1a458262df612f913358bd37ec7a7cc9ff787045ee28f",
+    "tests/test_graph.py": "5db8883f08c09162b3aa4d9d8250a9fcfb560ada3e7d890d9360cef71effcf82",
+    "tests/test_persistence.py": "ca91d4869185e665bef0cc2526acc0749024680ccb88e01e4e360aa68c111c41",
+    "tests/test_privacy.py": "2d879f0d8417602cbc8db48e3ae6c55e82475eba00e61e534cd4253d0a90e4ec",
+    "requirements.txt": "76c34a24a1d273306e17ddb3d57d6e755b14f1aaa6fa29815d6bbb9ae0617abc",
+    "pyproject.toml": "4905faa29198eef2f3fd0f2b55bc37a2a5e449b1d4ce67148969e4aaec9b5a33"
+  },
+  "success": true
+}

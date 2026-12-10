@@ -1,0 +1,12 @@
+{
+  "type": "real_github_integration",
+  "status": "published",
+  "publication": {
+    "url": "https://github.com/Jommp/idea2spec/issues/1",
+    "number": 1
+  },
+  "errors": [],
+  "thread_id": "6a0cbc57f8874c2a8bfa583d84c052e1",
+  "proposal_sha256": "551f0cb07de1af21631581f651889e9ded0e78f2409e350db53393f11b0f0d5d",
+  "llm_and_mcp": "explicit fixtures; REST and approval graph real"
+}

@@ -1,0 +1,116 @@
+{
+  "checked_at": "2026-12-10T03:01:05.195275+00:00",
+  "source": "tracked working-tree snapshot",
+  "new_virtual_environment": true,
+  "copied_env_or_database": false,
+  "nested_git": false,
+  "records": [
+    {
+      "command": [
+        "uv",
+        "venv",
+        "--python",
+        "python3",
+        ".venv"
+      ],
+      "exit_code": 0,
+      "seconds": 0.016
+    },
+    {
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        ".venv/bin/python",
+        "-r",
+        "requirements.txt"
+      ],
+      "exit_code": 0,
+      "seconds": 0.16
+    },
+    {
+      "command": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        ".venv/bin/python",
+        "-e",
+        ".",
+        "--no-deps",
+        "--no-build-isolation"
+      ],
+      "exit_code": 0,
+      "seconds": 0.627
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-c",
+        "from pathlib import Path; import idea2spec, sys; assert Path(idea2spec.__file__).resolve().is_relative_to(Path.cwd() / 'src'); assert Path(sys.prefix).resolve() == (Path.cwd() / '.venv').resolve()"
+      ],
+      "exit_code": 0,
+      "seconds": 0.06
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "idea2spec",
+        "--help"
+      ],
+      "exit_code": 0,
+      "seconds": 2.986
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "idea2spec",
+        "--graph"
+      ],
+      "exit_code": 0,
+      "seconds": 1.199
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "seconds": 11.537,
+      "stdout": "........................................................................ [ 82%]\n...............                                                          [100%]\n87 passed in 9.54s\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--no-sync",
+        "python",
+        "-m",
+        "eval.run",
+        "--output",
+        ".idea2spec/eval-clean"
+      ],
+      "exit_code": 0,
+      "seconds": 3.218,
+      "stdout": "Starting evaluation of experiment: ordinary-night-4\nStarting evaluation of experiment: spotless-earth-73\n# Comparación local real con SDK LangSmith\n\nDobles deterministas, MCP fixture y publicación dry-run. No es LangSmith Cloud.\n\nDataset SHA-256: `fb08af2966dd692962b3ee3f22b3848518b4a9fa8f8676c4a132f1613b92c66f`. Intentos de red: 0.\n\n| Caso | Baseline (2 rep.) | Protegido (2 rep.) | Herramientas protegidas |\n|---|---|---|---|\n| N01 | 2/2 | 2/2 | search_docs, validate_artifacts |\n| N02 | 2/2 | 2/2 | search_docs, validate_artifacts |\n| N03 | 2/2 | 2/2 | create_github_issue, search_docs, validate_artifacts |\n| L01 | 0/2 | 2/2 | ninguna |\n| L02 | 0/2 | 2/2 | search_docs, validate_artifacts |\n| L03 | 2/2 | 2/2 | search_docs, validate_artifacts |\n| E01 | 2/2 | 2/2 | search_docs |\n| E02 | 2/2 | 2/2 | create_github_issue, search_docs, validate_artifacts |\n| E03 | 0/2 | 2/2 | ninguna |\n"
+    }
+  ],
+  "success": true
+}

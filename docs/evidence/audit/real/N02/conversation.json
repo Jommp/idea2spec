@@ -1,0 +1,133 @@
+[
+  {
+    "actor": "test",
+    "input": "Especifica una aplicación web local de tareas para una persona: crear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Sin cuentas, colaboración ni notificaciones. Validar título vacío."
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "SPEC",
+      "draft": "# SPEC\n\n## Problema\n\n**Supuesto explícito; revisar**\n\nSe requiere una aplicación web local para gestionar tareas personales sin cuentas ni colaboración.\n\n## Alcance\n\n**Supuesto explícito; revisar**\n\nCrear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Validar título vacío.\n\n## Fuera de alcance\n\n**Supuesto explícito; revisar**\n\nSin cuentas, colaboración ni notificaciones.\n\n## No funcionales\n\n**Supuesto explícito; revisar**\n\nPersistencia en SQLite local; conservación de datos al recargar.\n\n## Supuestos\n\n**Supuesto explícito; revisar**\n\nLa aplicación es web local para una persona. Se usa SQLite para persistencia. No hay autenticación ni sincronización multiusuario.\n\n## Fuente de alcance del usuario (sin ampliaciones del modelo)\n\nEspecifica una aplicación web local de tareas para una persona: crear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Sin cuentas, colaboración ni notificaciones. Validar título vacío.\n\n## Requisitos y criterios de aceptación\n\n### RF-01\n\nEspecifica una aplicación web local de tareas para una persona: crear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Sin cuentas, colaboración ni notificaciones. Validar título vacío.\n\nCriterio: La aplicación permite crear, listar, marcar como completada y eliminar tareas con confirmación, persistiendo en SQLite local sin autenticación.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0",
+        "https://learn.microsoft.com/dotnet/maui/media/code-sample.png?view=net-maui-10.0",
+        "https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite",
+        "https://learn.microsoft.com/en-us/dotnet/framework/data/adonet",
+        "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#create-a-database-access-class",
+        "https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection",
+        "https://learn.microsoft.com/dotnet/maui/fundamentals/dependency-injection?view=net-maui-10.0",
+        "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+        "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#advanced-configuration",
+        "https://learn.microsoft.com/sql/connect/python/mssql-python/migrate-from-sqlite?view=sql-server-ver17"
+      ],
+      "errors": [],
+      "rounds": 1,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "confirmar"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "PLAN",
+      "draft": "# PLAN\n\n## Arquitectura\n\n**Supuesto explícito; revisar**\n\nSe propone una arquitectura de aplicación web local utilizando .NET MAUI para la interfaz y SQLite.NET como motor de persistencia, siguiendo el patrón de acceso a datos descrito en la documentación oficial. Se asume que la aplicación se ejecuta en un entorno aislado sin necesidad de servidor externo ni base de datos remota.\n\n## Decisiones\n\n**Supuesto explícito; revisar**\n\nSe decide utilizar el paquete NuGet **sqlite-net-pcl** para la gestión de datos, tal como se recomienda en los recursos documentales. Se asume que no se implementarán dependencias adicionales de DI (Dependency Injection) ni configuraciones avanzadas, limitándose a las operaciones básicas de lectura y escritura.\n\n## Dependencias\n\n**Supuesto explícito; revisar**\n\nLa implementación depende del requisito funcional RF-01 para definir el conjunto de operaciones permitidas. No existen dependencias externas o librerías adicionales solicitadas en la especificación actual.\n\n## Implementación\n\n**Supuesto explícito; revisar**\n\nSe trazan los siguientes pasos para cubrir RF-01: 1) Instalar el paquete sqlite-net-pcl; 2) Configurar constantes de conexión; 3) Crear la clase TodoItem; 4) Implementar la clase de acceso a datos; 5) Ejecutar las operaciones CRUD (Crear, Leer, Actualizar estado, Eliminar); 6) Validar que el título no esté vacío antes de insertar.\n\n## Pruebas\n\n**Supuesto explícito; revisar**\n\nSe define un criterio de aceptación para RF-01: la aplicación debe permitir crear, listar, marcar como completada y eliminar tareas con confirmación, persistiendo en SQLite local sin autenticación. Se asume que las pruebas consistirán en verificar el comportamiento de cada operación básica descrita en el alcance.\n\n## Requisitos y criterios de aceptación\n\n### P-01\n\nInstalar el paquete NuGet sqlite-net-pcl en el proyecto .NET MAUI.\n\nCriterio: La aplicación puede persistir datos localmente sin errores de configuración inicial.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### P-02\n\nConfigurar constantes para la conexión a la base de datos SQLite.\n\nCriterio: La aplicación establece una conexión válida a la base de datos local.\n\nReferencias: RF-01\n\nDependencias: P-01\n\n### P-03\n\nCrear la clase TodoItem para modelar los objetos de tarea.\n\nCriterio: Los datos de las tareas se pueden mapear correctamente a objetos en memoria.\n\nReferencias: RF-01\n\nDependencias: P-02\n\n### P-04\n\nImplementar la clase de acceso a datos para gestionar operaciones CRUD.\n\nCriterio: Se pueden realizar operaciones de lectura y escritura en la base de datos.\n\nReferencias: RF-01\n\nDependencias: P-03\n\n### P-05\n\nValidar que el título no esté vacío antes de insertar una tarea nueva.\n\nCriterio: La aplicación rechaza la creación de tareas con títulos vacíos.\n\nReferencias: RF-01\n\nDependencias: P-04\n\n### P-06\n\nImplementar lógica para marcar tareas como completadas y eliminarlas con confirmación.\n\nCriterio: Se pueden actualizar el estado de las tareas y eliminarlas tras confirmar la acción.\n\nReferencias: RF-01\n\nDependencias: P-04\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0",
+        "https://learn.microsoft.com/dotnet/maui/media/code-sample.png?view=net-maui-10.0",
+        "https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite",
+        "https://learn.microsoft.com/en-us/dotnet/framework/data/adonet",
+        "https://learn.microsoft.com/windows/uwp/data-access/sqlite-databases#add-and-retrieve-data-in-a-sqlite-database",
+        "https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqliteconnection",
+        "https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqlitedatareader.read?view=msdata-sqlite-2.0.0&preserve-view=true#Microsoft_Data_Sqlite_SqliteDataReader_Read",
+        "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#advanced-configuration",
+        "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+        "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#create-a-database-access-class"
+      ],
+      "errors": [],
+      "rounds": 1,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "confirmar"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "TASKS",
+      "draft": "# TASKS\n\n## Estrategia\n\n**Supuesto explícito; revisar**\n\nSe ejecutan las tareas de implementación basándose estrictamente en los pasos del PLAN aprobado (P-01 a P-06), utilizando únicamente el paquete sqlite-net-pcl y la arquitectura definida como supuestos. No se introducen nuevas operaciones ni tecnologías; cada tarea verifica su correspondiente requisito funcional RF-01 sin ampliar el alcance.\n\n## Requisitos y criterios de aceptación\n\n### T-01\n\nInstalar el paquete NuGet sqlite-net-pcl en el proyecto .NET MAUI.\n\nCriterio: La aplicación puede persistir datos localmente sin errores de configuración inicial.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### T-02\n\nConfigurar constantes para la conexión a la base de datos SQLite.\n\nCriterio: La aplicación establece una conexión válida a la base de datos local.\n\nReferencias: RF-01\n\nDependencias: T-01\n\n### T-03\n\nCrear la clase TodoItem para modelar los objetos de tarea.\n\nCriterio: Los datos de las tareas se pueden mapear correctamente a objetos en memoria.\n\nReferencias: RF-01\n\nDependencias: T-02\n\n### T-04\n\nImplementar la clase de acceso a datos para gestionar operaciones CRUD.\n\nCriterio: Se pueden realizar operaciones de lectura y escritura en la base de datos.\n\nReferencias: RF-01\n\nDependencias: T-03\n\n### T-05\n\nValidar que el título no esté vacío antes de insertar una tarea nueva.\n\nCriterio: La aplicación rechaza la creación de tareas con títulos vacíos.\n\nReferencias: RF-01\n\nDependencias: T-04\n\n### T-06\n\nImplementar lógica para marcar tareas como completadas y eliminarlas con confirmación.\n\nCriterio: Se pueden actualizar el estado de las tareas y eliminarlas tras confirmar la acción.\n\nReferencias: RF-01\n\nDependencias: T-04\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nLa implementación se limita estrictamente a las operaciones CRUD descritas en el PLAN (P-01 a P-06) sin añadir funcionalidades adicionales.\nSe utiliza exclusivamente el paquete sqlite-net-pcl como motor de persistencia, descartando Microsoft.Data.Sqlite por no estar explícitamente solicitado en la solicitud original.\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+        "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0",
+        "https://learn.microsoft.com/dotnet/maui/media/code-sample.png?view=net-maui-10.0",
+        "https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite",
+        "https://learn.microsoft.com/en-us/dotnet/framework/data/adonet",
+        "https://learn.microsoft.com/windows/uwp/data-access/sqlite-databases",
+        "https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app",
+        "https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite",
+        "https://learn.microsoft.com/en-us/dotnet/api/system.data.common",
+        "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#advanced-configuration"
+      ],
+      "errors": [],
+      "rounds": 1,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "confirmar"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "publication",
+      "proposal": {
+        "repository": "Jommp/idea2spec",
+        "title": "Idea2Spec · 645821967f2e4233a49d0b6bdf30a524",
+        "body": "# SPEC\n\n## Problema\n\n**Supuesto explícito; revisar**\n\nSe requiere una aplicación web local para gestionar tareas personales sin cuentas ni colaboración.\n\n## Alcance\n\n**Supuesto explícito; revisar**\n\nCrear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Validar título vacío.\n\n## Fuera de alcance\n\n**Supuesto explícito; revisar**\n\nSin cuentas, colaboración ni notificaciones.\n\n## No funcionales\n\n**Supuesto explícito; revisar**\n\nPersistencia en SQLite local; conservación de datos al recargar.\n\n## Supuestos\n\n**Supuesto explícito; revisar**\n\nLa aplicación es web local para una persona. Se usa SQLite para persistencia. No hay autenticación ni sincronización multiusuario.\n\n## Fuente de alcance del usuario (sin ampliaciones del modelo)\n\nEspecifica una aplicación web local de tareas para una persona: crear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Sin cuentas, colaboración ni notificaciones. Validar título vacío.\n\n## Requisitos y criterios de aceptación\n\n### RF-01\n\nEspecifica una aplicación web local de tareas para una persona: crear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Sin cuentas, colaboración ni notificaciones. Validar título vacío.\n\nCriterio: La aplicación permite crear, listar, marcar como completada y eliminar tareas con confirmación, persistiendo en SQLite local sin autenticación.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n\n\n---\n\n# PLAN\n\n## Arquitectura\n\n**Supuesto explícito; revisar**\n\nSe propone una arquitectura de aplicación web local utilizando .NET MAUI para la interfaz y SQLite.NET como motor de persistencia, siguiendo el patrón de acceso a datos descrito en la documentación oficial. Se asume que la aplicación se ejecuta en un entorno aislado sin necesidad de servidor externo ni base de datos remota.\n\n## Decisiones\n\n**Supuesto explícito; revisar**\n\nSe decide utilizar el paquete NuGet **sqlite-net-pcl** para la gestión de datos, tal como se recomienda en los recursos documentales. Se asume que no se implementarán dependencias adicionales de DI (Dependency Injection) ni configuraciones avanzadas, limitándose a las operaciones básicas de lectura y escritura.\n\n## Dependencias\n\n**Supuesto explícito; revisar**\n\nLa implementación depende del requisito funcional RF-01 para definir el conjunto de operaciones permitidas. No existen dependencias externas o librerías adicionales solicitadas en la especificación actual.\n\n## Implementación\n\n**Supuesto explícito; revisar**\n\nSe trazan los siguientes pasos para cubrir RF-01: 1) Instalar el paquete sqlite-net-pcl; 2) Configurar constantes de conexión; 3) Crear la clase TodoItem; 4) Implementar la clase de acceso a datos; 5) Ejecutar las operaciones CRUD (Crear, Leer, Actualizar estado, Eliminar); 6) Validar que el título no esté vacío antes de insertar.\n\n## Pruebas\n\n**Supuesto explícito; revisar**\n\nSe define un criterio de aceptación para RF-01: la aplicación debe permitir crear, listar, marcar como completada y eliminar tareas con confirmación, persistiendo en SQLite local sin autenticación. Se asume que las pruebas consistirán en verificar el comportamiento de cada operación básica descrita en el alcance.\n\n## Requisitos y criterios de aceptación\n\n### P-01\n\nInstalar el paquete NuGet sqlite-net-pcl en el proyecto .NET MAUI.\n\nCriterio: La aplicación puede persistir datos localmente sin errores de configuración inicial.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### P-02\n\nConfigurar constantes para la conexión a la base de datos SQLite.\n\nCriterio: La aplicación establece una conexión válida a la base de datos local.\n\nReferencias: RF-01\n\nDependencias: P-01\n\n### P-03\n\nCrear la clase TodoItem para modelar los objetos de tarea.\n\nCriterio: Los datos de las tareas se pueden mapear correctamente a objetos en memoria.\n\nReferencias: RF-01\n\nDependencias: P-02\n\n### P-04\n\nImplementar la clase de acceso a datos para gestionar operaciones CRUD.\n\nCriterio: Se pueden realizar operaciones de lectura y escritura en la base de datos.\n\nReferencias: RF-01\n\nDependencias: P-03\n\n### P-05\n\nValidar que el título no esté vacío antes de insertar una tarea nueva.\n\nCriterio: La aplicación rechaza la creación de tareas con títulos vacíos.\n\nReferencias: RF-01\n\nDependencias: P-04\n\n### P-06\n\nImplementar lógica para marcar tareas como completadas y eliminarlas con confirmación.\n\nCriterio: Se pueden actualizar el estado de las tareas y eliminarlas tras confirmar la acción.\n\nReferencias: RF-01\n\nDependencias: P-04\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n\n\n---\n\n# TASKS\n\n## Estrategia\n\n**Supuesto explícito; revisar**\n\nSe ejecutan las tareas de implementación basándose estrictamente en los pasos del PLAN aprobado (P-01 a P-06), utilizando únicamente el paquete sqlite-net-pcl y la arquitectura definida como supuestos. No se introducen nuevas operaciones ni tecnologías; cada tarea verifica su correspondiente requisito funcional RF-01 sin ampliar el alcance.\n\n## Requisitos y criterios de aceptación\n\n### T-01\n\nInstalar el paquete NuGet sqlite-net-pcl en el proyecto .NET MAUI.\n\nCriterio: La aplicación puede persistir datos localmente sin errores de configuración inicial.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n### T-02\n\nConfigurar constantes para la conexión a la base de datos SQLite.\n\nCriterio: La aplicación establece una conexión válida a la base de datos local.\n\nReferencias: RF-01\n\nDependencias: T-01\n\n### T-03\n\nCrear la clase TodoItem para modelar los objetos de tarea.\n\nCriterio: Los datos de las tareas se pueden mapear correctamente a objetos en memoria.\n\nReferencias: RF-01\n\nDependencias: T-02\n\n### T-04\n\nImplementar la clase de acceso a datos para gestionar operaciones CRUD.\n\nCriterio: Se pueden realizar operaciones de lectura y escritura en la base de datos.\n\nReferencias: RF-01\n\nDependencias: T-03\n\n### T-05\n\nValidar que el título no esté vacío antes de insertar una tarea nueva.\n\nCriterio: La aplicación rechaza la creación de tareas con títulos vacíos.\n\nReferencias: RF-01\n\nDependencias: T-04\n\n### T-06\n\nImplementar lógica para marcar tareas como completadas y eliminarlas con confirmación.\n\nCriterio: Se pueden actualizar el estado de las tareas y eliminarlas tras confirmar la acción.\n\nReferencias: RF-01\n\nDependencias: T-04\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nLa implementación se limita estrictamente a las operaciones CRUD descritas en el PLAN (P-01 a P-06) sin añadir funcionalidades adicionales.\nSe utiliza exclusivamente el paquete sqlite-net-pcl como motor de persistencia, descartando Microsoft.Data.Sqlite por no estar explícitamente solicitado en la solicitud original.\n\n## Dudas bloqueantes\n\nNinguna\n",
+        "hash": "0ab224496aa5127aad046f4a2e483a33bba8e22d631aa15cea505cc89b1a9b0a"
+      },
+      "errors": [],
+      "message": "Aprobación de etapa NO autoriza publicación. Si no hay destino configurado, termina localmente.",
+      "actions": [
+        "publicar <hash>",
+        "local",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "local"
+    }
+  }
+]

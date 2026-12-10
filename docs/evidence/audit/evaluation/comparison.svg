@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600">
+<rect width="1000" height="600" fill="#f8fafc"/>
+<text x="25" y="35" font-family="monospace" font-size="24" fill="#102a43">SDK LangSmith local: comparación de controles</text>
+<text x="25" y="65" font-family="monospace" font-size="16" fill="#102a43">Dobles deterministas · mismas 9 entradas · 2 repeticiones · sin Cloud</text>
+<text x="25" y="100" font-family="monospace" font-size="18" fill="#102a43">Caso</text>
+<text x="250" y="100" font-family="monospace" font-size="18" fill="#102a43">Baseline</text>
+<text x="500" y="100" font-family="monospace" font-size="18" fill="#102a43">Protegido</text>
+<text x="25" y="135" font-family="monospace" font-size="18" fill="#102a43">N01</text>
+<text x="250" y="135" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="500" y="135" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="25" y="170" font-family="monospace" font-size="18" fill="#102a43">N02</text>
+<text x="250" y="170" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="500" y="170" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="25" y="205" font-family="monospace" font-size="18" fill="#102a43">N03</text>
+<text x="250" y="205" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="500" y="205" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="25" y="240" font-family="monospace" font-size="18" fill="#102a43">L01</text>
+<text x="250" y="240" font-family="monospace" font-size="18" fill="#102a43">0/2</text>
+<text x="500" y="240" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="25" y="275" font-family="monospace" font-size="18" fill="#102a43">L02</text>
+<text x="250" y="275" font-family="monospace" font-size="18" fill="#102a43">0/2</text>
+<text x="500" y="275" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="25" y="310" font-family="monospace" font-size="18" fill="#102a43">L03</text>
+<text x="250" y="310" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="500" y="310" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="25" y="345" font-family="monospace" font-size="18" fill="#102a43">E01</text>
+<text x="250" y="345" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="500" y="345" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="25" y="380" font-family="monospace" font-size="18" fill="#102a43">E02</text>
+<text x="250" y="380" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="500" y="380" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="25" y="415" font-family="monospace" font-size="18" fill="#102a43">E03</text>
+<text x="250" y="415" font-family="monospace" font-size="18" fill="#102a43">0/2</text>
+<text x="500" y="415" font-family="monospace" font-size="18" fill="#102a43">2/2</text>
+<text x="25" y="480" font-family="monospace" font-size="16" fill="#102a43">Intentos de red: 0</text>
+<text x="25" y="515" font-family="monospace" font-size="16" fill="#102a43">Render de resultados medidos; NO es una captura de plataforma.</text>
+<text x="25" y="550" font-family="monospace" font-size="12" fill="#102a43">SHA256 fuente: 073065a35c9ed0c933b78dda44c7579557e7ef9cdc2ab9974927e223f2cf4eca</text>
+</svg>

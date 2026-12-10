@@ -1,0 +1,51 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	gate(gate)
+	select(select)
+	read(read)
+	draft(draft)
+	review(review)
+	approve(approve)
+	persistence_pause(persistence_pause)
+	pause(pause)
+	prepare(prepare)
+	publication_review(publication_review)
+	publish(publish)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> gate;
+	approve -. &nbsp;save_pause&nbsp; .-> persistence_pause;
+	approve -.-> prepare;
+	approve -. &nbsp;next&nbsp; .-> select;
+	draft -.-> pause;
+	draft -.-> review;
+	gate -. &nbsp;end&nbsp; .-> __end__;
+	gate -. &nbsp;go&nbsp; .-> select;
+	pause -. &nbsp;end&nbsp; .-> __end__;
+	pause -. &nbsp;retry&nbsp; .-> select;
+	persistence_pause -. &nbsp;end&nbsp; .-> __end__;
+	persistence_pause -. &nbsp;retry_save&nbsp; .-> approve;
+	prepare -.-> pause;
+	prepare -. &nbsp;publication&nbsp; .-> publication_review;
+	publication_review -. &nbsp;end&nbsp; .-> __end__;
+	publication_review -.-> publish;
+	publish -. &nbsp;end&nbsp; .-> __end__;
+	publish -. &nbsp;publication&nbsp; .-> publication_review;
+	read -.-> draft;
+	read -.-> pause;
+	review -. &nbsp;end&nbsp; .-> __end__;
+	review -.-> approve;
+	review -. &nbsp;refine&nbsp; .-> select;
+	select -.-> draft;
+	select -.-> pause;
+	select -.-> read;
+	publication_review -. &nbsp;publication&nbsp; .-> publication_review;
+	review -.-> review;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
+

@@ -1,0 +1,36 @@
+{
+  "type": "real_integration",
+  "model": "qwen3.5:4b",
+  "results": {
+    "tool_calling": {
+      "ok": true,
+      "output": {
+        "tool_calls": [
+          {
+            "name": "search_docs",
+            "args": {
+              "query": "Microsoft Learn REST API design guidelines"
+            },
+            "id": "4460078b-7196-48c4-a7dc-d618bbd985df",
+            "type": "tool_call"
+          }
+        ],
+        "valid": true
+      },
+      "seconds": 53.155
+    },
+    "structured_output": {
+      "ok": true,
+      "output": {
+        "result": "compatible",
+        "count": 3
+      },
+      "seconds": 0.483
+    },
+    "mcp": {
+      "ok": false,
+      "error_type": "DocsUnavailable",
+      "seconds": 1.024
+    }
+  }
+}

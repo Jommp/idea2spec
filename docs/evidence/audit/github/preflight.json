@@ -1,0 +1,27 @@
+{
+  "type": "real_read_only_preflight",
+  "repository": "Jommp/idea2spec",
+  "token_present": true,
+  "requests": [
+    {
+      "endpoint": "/user",
+      "status": 200
+    },
+    {
+      "endpoint": "/repos/Jommp/idea2spec",
+      "status": 200
+    },
+    {
+      "endpoint": "/repos/Jommp/idea2spec/issues?per_page=1&state=all",
+      "status": 200
+    }
+  ],
+  "minimum_permissions": "Issues RW / Metadata R attested by operator; not introspectable",
+  "write_verified": false,
+  "success": true,
+  "authenticated_owner_matches": true,
+  "repository_identity_matches": true,
+  "personal_owner": true,
+  "private_repository": true,
+  "issues_enabled": true
+}

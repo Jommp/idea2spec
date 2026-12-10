@@ -1,0 +1,65 @@
+{
+  "checked_at": "2026-12-09T23:26:21.234198+00:00",
+  "results": [
+    {
+      "url": "https://docs.langchain.com/oss/python/integrations/chat/ollama",
+      "status": 200,
+      "final_url": "https://docs.langchain.com/oss/python/integrations/chat/ollama",
+      "title": "ChatOllama integration - Docs by LangChain"
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "status": 200,
+      "final_url": "https://docs.langchain.com/oss/python/langgraph/persistence",
+      "title": "Persistence - Docs by LangChain"
+    },
+    {
+      "url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "status": 200,
+      "final_url": "https://docs.langchain.com/oss/python/langgraph/interrupts",
+      "title": "Interrupts - Docs by LangChain"
+    },
+    {
+      "url": "https://docs.langchain.com/langsmith/local",
+      "status": 200,
+      "final_url": "https://docs.langchain.com/langsmith/local",
+      "title": "How to run an evaluation locally (Python only) - Docs by LangChain"
+    },
+    {
+      "url": "https://docs.langchain.com/langsmith/self-hosted",
+      "status": 200,
+      "final_url": "https://docs.langchain.com/langsmith/self-hosted",
+      "title": "Self-hosted LangSmith - Docs by LangChain"
+    },
+    {
+      "url": "https://docs.langchain.com/langsmith/data-storage-and-privacy",
+      "status": 200,
+      "final_url": "https://docs.langchain.com/langsmith/data-storage-and-privacy",
+      "title": "Data storage and privacy - Docs by LangChain"
+    },
+    {
+      "url": "https://docs.langchain.com/langsmith/trace-with-langchain",
+      "status": 200,
+      "final_url": "https://docs.langchain.com/langsmith/trace-with-langchain",
+      "title": "Trace LangChain agents (Python and JS/TS) - Docs by LangChain"
+    },
+    {
+      "url": "https://docs.langchain.com/langsmith/evaluate-llm-application",
+      "status": 200,
+      "final_url": "https://docs.langchain.com/langsmith/evaluate-llm-application",
+      "title": "How to evaluate agents - Docs by LangChain"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "status": 200,
+      "final_url": "https://learn.microsoft.com/en-us/training/support/mcp",
+      "title": "Microsoft Learn MCP Server overview | Microsoft Learn"
+    },
+    {
+      "url": "https://docs.github.com/en/rest/issues/issues#create-an-issue",
+      "status": 200,
+      "final_url": "https://docs.github.com/en/rest/issues/issues#create-an-issue",
+      "title": "REST API endpoints for issues - GitHub Docs"
+    }
+  ]
+}

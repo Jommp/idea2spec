@@ -1,0 +1,1 @@
+{"thread_id": "38deec69e86142f59931d46719c7d855", "run_id": "50ef89c1-3d53-470e-a3ed-69f2ae3203c3", "model": "deterministic-fixture-v1", "case_id": "E03", "type": "error", "repetition": 2, "controls_version": "u4-v3", "timestamp": "2026-12-10T03:00:59.216747+00:00", "node": "gate", "result": "blocked", "duration_ms": 0}

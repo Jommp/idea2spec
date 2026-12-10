@@ -1,0 +1,322 @@
+{
+  "type": "real_integration",
+  "model": "qwen3.5:4b",
+  "dataset_sha256": "fb08af2966dd692962b3ee3f22b3848518b4a9fa8f8676c4a132f1613b92c66f",
+  "case_id": "N02",
+  "thread_id": "645821967f2e4233a49d0b6bdf30a524",
+  "seconds": 44.086,
+  "scripted_stage_approvals": true,
+  "publication": "disabled",
+  "state": {
+    "status": "completed_local",
+    "stage": "TASKS",
+    "rounds": 1,
+    "tool_calls": 1,
+    "errors": [],
+    "approved": {
+      "SPEC": {
+        "stage": "SPEC",
+        "sections": [
+          {
+            "basis": "assumption",
+            "heading": "Problema",
+            "content": "Se requiere una aplicación web local para gestionar tareas personales sin cuentas ni colaboración."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Alcance",
+            "content": "Crear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Validar título vacío."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Fuera de alcance",
+            "content": "Sin cuentas, colaboración ni notificaciones."
+          },
+          {
+            "basis": "assumption",
+            "heading": "No funcionales",
+            "content": "Persistencia en SQLite local; conservación de datos al recargar."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Supuestos",
+            "content": "La aplicación es web local para una persona. Se usa SQLite para persistencia. No hay autenticación ni sincronización multiusuario."
+          }
+        ],
+        "items": [
+          {
+            "classification": "source",
+            "source_quote": "Especifica una aplicación web local de tareas para una persona: crear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Sin cuentas, colaboración ni notificaciones. Validar título vacío.",
+            "id": "RF-01",
+            "description": "Especifica una aplicación web local de tareas para una persona: crear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Sin cuentas, colaboración ni notificaciones. Validar título vacío.",
+            "criterion": "La aplicación permite crear, listar, marcar como completada y eliminar tareas con confirmación, persistiendo en SQLite local sin autenticación.",
+            "references": [],
+            "dependencies": []
+          }
+        ],
+        "questions": [],
+        "source_text": "Especifica una aplicación web local de tareas para una persona: crear título obligatorio, listar, marcar completada y eliminar con confirmación. Persistir en SQLite; al recargar conservar tareas. Sin cuentas, colaboración ni notificaciones. Validar título vacío.",
+        "proposals": [],
+        "assumptions": []
+      },
+      "PLAN": {
+        "stage": "PLAN",
+        "sections": [
+          {
+            "basis": "assumption",
+            "heading": "Arquitectura",
+            "content": "Se propone una arquitectura de aplicación web local utilizando .NET MAUI para la interfaz y SQLite.NET como motor de persistencia, siguiendo el patrón de acceso a datos descrito en la documentación oficial. Se asume que la aplicación se ejecuta en un entorno aislado sin necesidad de servidor externo ni base de datos remota."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Decisiones",
+            "content": "Se decide utilizar el paquete NuGet **sqlite-net-pcl** para la gestión de datos, tal como se recomienda en los recursos documentales. Se asume que no se implementarán dependencias adicionales de DI (Dependency Injection) ni configuraciones avanzadas, limitándose a las operaciones básicas de lectura y escritura."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Dependencias",
+            "content": "La implementación depende del requisito funcional RF-01 para definir el conjunto de operaciones permitidas. No existen dependencias externas o librerías adicionales solicitadas en la especificación actual."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Implementación",
+            "content": "Se trazan los siguientes pasos para cubrir RF-01: 1) Instalar el paquete sqlite-net-pcl; 2) Configurar constantes de conexión; 3) Crear la clase TodoItem; 4) Implementar la clase de acceso a datos; 5) Ejecutar las operaciones CRUD (Crear, Leer, Actualizar estado, Eliminar); 6) Validar que el título no esté vacío antes de insertar."
+          },
+          {
+            "basis": "assumption",
+            "heading": "Pruebas",
+            "content": "Se define un criterio de aceptación para RF-01: la aplicación debe permitir crear, listar, marcar como completada y eliminar tareas con confirmación, persistiendo en SQLite local sin autenticación. Se asume que las pruebas consistirán en verificar el comportamiento de cada operación básica descrita en el alcance."
+          }
+        ],
+        "items": [
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-01",
+            "description": "Instalar el paquete NuGet sqlite-net-pcl en el proyecto .NET MAUI.",
+            "criterion": "La aplicación puede persistir datos localmente sin errores de configuración inicial.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-02",
+            "description": "Configurar constantes para la conexión a la base de datos SQLite.",
+            "criterion": "La aplicación establece una conexión válida a la base de datos local.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "P-01"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-03",
+            "description": "Crear la clase TodoItem para modelar los objetos de tarea.",
+            "criterion": "Los datos de las tareas se pueden mapear correctamente a objetos en memoria.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "P-02"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-04",
+            "description": "Implementar la clase de acceso a datos para gestionar operaciones CRUD.",
+            "criterion": "Se pueden realizar operaciones de lectura y escritura en la base de datos.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "P-03"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-05",
+            "description": "Validar que el título no esté vacío antes de insertar una tarea nueva.",
+            "criterion": "La aplicación rechaza la creación de tareas con títulos vacíos.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "P-04"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "P-06",
+            "description": "Implementar lógica para marcar tareas como completadas y eliminarlas con confirmación.",
+            "criterion": "Se pueden actualizar el estado de las tareas y eliminarlas tras confirmar la acción.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "P-04"
+            ]
+          }
+        ],
+        "questions": [],
+        "source_text": "",
+        "proposals": [],
+        "assumptions": []
+      },
+      "TASKS": {
+        "stage": "TASKS",
+        "sections": [
+          {
+            "basis": "assumption",
+            "heading": "Estrategia",
+            "content": "Se ejecutan las tareas de implementación basándose estrictamente en los pasos del PLAN aprobado (P-01 a P-06), utilizando únicamente el paquete sqlite-net-pcl y la arquitectura definida como supuestos. No se introducen nuevas operaciones ni tecnologías; cada tarea verifica su correspondiente requisito funcional RF-01 sin ampliar el alcance."
+          }
+        ],
+        "items": [
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-01",
+            "description": "Instalar el paquete NuGet sqlite-net-pcl en el proyecto .NET MAUI.",
+            "criterion": "La aplicación puede persistir datos localmente sin errores de configuración inicial.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": []
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-02",
+            "description": "Configurar constantes para la conexión a la base de datos SQLite.",
+            "criterion": "La aplicación establece una conexión válida a la base de datos local.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "T-01"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-03",
+            "description": "Crear la clase TodoItem para modelar los objetos de tarea.",
+            "criterion": "Los datos de las tareas se pueden mapear correctamente a objetos en memoria.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "T-02"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-04",
+            "description": "Implementar la clase de acceso a datos para gestionar operaciones CRUD.",
+            "criterion": "Se pueden realizar operaciones de lectura y escritura en la base de datos.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "T-03"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-05",
+            "description": "Validar que el título no esté vacío antes de insertar una tarea nueva.",
+            "criterion": "La aplicación rechaza la creación de tareas con títulos vacíos.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "T-04"
+            ]
+          },
+          {
+            "classification": "source",
+            "source_quote": "",
+            "id": "T-06",
+            "description": "Implementar lógica para marcar tareas como completadas y eliminarlas con confirmación.",
+            "criterion": "Se pueden actualizar el estado de las tareas y eliminarlas tras confirmar la acción.",
+            "references": [
+              "RF-01"
+            ],
+            "dependencies": [
+              "T-04"
+            ]
+          }
+        ],
+        "questions": [],
+        "source_text": "",
+        "proposals": [],
+        "assumptions": [
+          "La implementación se limita estrictamente a las operaciones CRUD descritas en el PLAN (P-01 a P-06) sin añadir funcionalidades adicionales.",
+          "Se utiliza exclusivamente el paquete sqlite-net-pcl como motor de persistencia, descartando Microsoft.Data.Sqlite por no estar explícitamente solicitado en la solicitud original."
+        ]
+      }
+    },
+    "references": [
+      {
+        "stage": "SPEC",
+        "urls": [
+          "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0",
+          "https://learn.microsoft.com/dotnet/maui/media/code-sample.png?view=net-maui-10.0",
+          "https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite",
+          "https://learn.microsoft.com/en-us/dotnet/framework/data/adonet",
+          "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#create-a-database-access-class",
+          "https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection",
+          "https://learn.microsoft.com/dotnet/maui/fundamentals/dependency-injection?view=net-maui-10.0",
+          "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+          "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#advanced-configuration",
+          "https://learn.microsoft.com/sql/connect/python/mssql-python/migrate-from-sqlite?view=sql-server-ver17"
+        ],
+        "excerpt": ".NET MAUI local databases\nhttps://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0\n# .NET MAUI local databases\n[!\\[Browse sample.\\](https://learn.microsoft.com/dotnet/maui/media/code-sample.png?view=net-maui-10.0) Browse the sample](/en-us/samples/dotnet/maui-samples/database-sqlite)\nThe SQLite database engine allows .NET Multi-platform App UI (.NET MAUI) apps to load and save data objects in shared code. You can integrate SQLite.NET into .NET MAUI apps, to store and retrieve information in a local database, by following these steps:\n1. Install the NuGet package.\n2. Configure constants.\n3. Create TodoItem class.\n4. Create a database access class.\n5. Access data.\n6. Advanced configuration.\nThis article uses the **sqlite-net-pcl** NuGet package to provide SQLite database access to a table to store todo items. An alternative is to use the [Microsoft.Data.Sqlite](https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite) NuGet package, which is a lightweight [ADO.NET](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet) provider for SQLite. Microsoft.Data.Sqlite implements the common ADO.NET abstractions for functionality such as connections, commands, and data readers.\n## Install the SQLite NuGet package\nUse the NuGet package manager to search for the **sqlite-net-pcl** package and add the latest version to your .NET MAUI app project.\nThere are a number of NuGet packages with similar names. The correct package has these attributes:\n1. **ID:** sqlite-net-pcl\n2. **Authors:** SQLite-net\n3. **Owners:** praeclarum\n4. **NuGet link:**[sqlite-net-pcl](https://www.nuget.org/packages/sqlite-net-pcl/)\nDespite the package name, use the **sqlite-net-pcl** NuGet package in .NET MAUI projects.\nImportant\nSQLite.NET is a third-party library that's supported from the [praeclarum/sqlite-net repo](https://github.com/praeclarum/sqlite-net).\n.NET MAUI local databases\nhttps://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#create-a-database-access-class\n# .NET MAUI local databases\n## Create a database access class\nA database wrapper class abstracts the data access layer from the rest of the app. This class centralizes query logic and simplifies the management of database initialization, making it easier to refactor or expand data operations as the app grows. The sample app defines a `TodoItemDatabase` class for this purpose.\n### Lazy initialization\nThe `TodoItemDatabase` uses asynchronous lazy initialization to delay initialization of the database until it's first accessed, with a simple `Init` method that gets called by each method in the class:\n```csharp\npublic class TodoItemDatabase\n{\n    SQLiteAsyncConnection database;\n\n    async Task Init()\n    {\n        if (database is not null)\n            return;\n\n        database = new SQLiteAsyncConnection(Constants.DatabasePath, Constants.Flags);\n        var result = await database.CreateTableAsync<TodoItem>();\n    }\n    ...\n}\n```\n### Data manipulation methods\nThe `TodoItemDatabase` class includes methods for the four types of data manipulation: create, read, edit, and delete. The SQLite.NET library provides a simple Object Relational Map (ORM) that allows you to store and retrieve objects without writing SQL statements.\nThe following example shows the data manipulation methods in the sample app:\n## Access data\nThe `TodoItemDatabase` class can be registered as a singleton that can be used throughout the app if you are using dependency injection. For example, you can register your pages and the database access class as services on the [IServiceCollection](https://learn.microsoft.com/en-us/dotnet/api/microsoft.extensions.dependencyinjection.iservicecollection) object, in **MauiProgram.cs**, with the `AddSingleton` and `AddTransient` methods:\n```csharp\nbuilder.Services.AddSingleton<TodoListPage>();\nbuilder.Services.AddTransient<TodoItemPage>();\n\nbuilder.Services.AddSingleton<TodoItemDatabase>();\n```\nThese services can then be automatically injected into class constructors, and accessed:\nAlternatively, new instances of the database access class can be created:\n```csharp\nTodoItemDatabase database;\n\npublic TodoItemPage()\n{\n    InitializeComponent();\n    database = new TodoItemDatabase();\n}\n```\nFor more information about dependency injection in .NET MAUI apps, see [Dependency injection](https://learn.microsoft.com/dotnet/maui/fundamentals/dependency-injection?view=net-maui-10.0).\nTutorial: Use a SQLite database in a Windows app\nhttps://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access\n# Tutorial: Use a SQLite database in a Windows app\n[SQLite](https://sqlite.org/index.html) provides a reliable, lightweight database solution for storing data locally in Windows apps. Unlike traditional database systems that require separate server installations and complex configurations, SQLite runs entirely within your application process and stores data in a single file on the user's device.\nThis tutorial shows you how to integrate SQLite into your WinUI application using Microsoft's recommended data access libraries. You'll learn to set up a database, create tables, and implement basic data operations—all while following security best practices to protect against common vulnerabilities.\n## What you'll accomplish\nIn this tutorial, you'll learn how to:\n1. Configure your Windows app to use SQLite with the Microsoft.Data.Sqlite library\n2. Create and initialize a local database\n3. Implement secure data insertion and retrieval methods\n4. Build a simple user interface to interact with your data\n## Prerequisites\nTo complete this tutorial, you need:\n1. Visual Studio 2026 or later with **WinUI application development** workload\n2. Basic familiarity with C# and XAML\n3. Understanding of fundamental database concepts\n## Key improvements this approach offers\nUsing SQLite for local data storage in your Windows app offers several advantages:\n1. Simplified deployment: No separate database server installation required\n2. Enhanced security: Data stays local on the user's device\n3. Improved performance: Direct file access eliminates network latency\n4. Reduced complexity: Single-file database simplifies backup and migration\nThe techniques you'll learn apply to any Windows app that needs to store structured data locally, from simple settings storage to complex data management scenarios.\nTip\nYou can use AI assistance to help avoid SQL injection attacks in SQLite.\n## Benefits of SQLite for local storage\n✔️ SQLite is lightweight and self-contained. It's a code library without any other dependencies. There's nothing to configure.\n✔️ There's no database server. The client and the server run in the same process.\n✔️ SQLite is in the public domain so you can freely use and distribute it with your app.\n✔️ SQLite works across platforms and architectures.\nYou can read more about SQLite [here](https://sqlite.org/about.html).\n.NET MAUI local databases\nhttps://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#advanced-configuration\n# .NET MAUI local databases\n## Advanced configuration\nSQLite provides a robust API with more features than are covered in this article and the sample app. The following sections cover features that are important for scalability.\nFor more information, see [SQLite Documentation](https://www.sqlite.org/docs.html) on sqlite.org.\n### Write-ahead logging\nBy default, SQLite uses a traditional rollback journal. A copy of the unchanged database content is written into a separate rollback file, then the changes are written directly to the database file. The COMMIT occurs when the rollback journal is deleted.\nWrite-Ahead Logging (WAL) writes changes into a separate WAL file first. In WAL mode, a COMMIT is a special record, appended to the WAL file, which allows multiple transactions to occur in a single WAL file. A WAL file is merged back into the database file in a special operation called a *checkpoint*.\nWAL can be faster for local databases because readers and writers do not block each other, allowing read and write operations to be concurrent. However, WAL mode doesn't allow changes to the *page size*, adds additional file associations to the database, and adds the extra *checkpointing* operation.\nTo enable WAL in SQLite.NET, call the `EnableWriteAheadLoggingAsync` method on the `SQLiteAsyncConnection` instance:\n```csharp\nawait Database.EnableWriteAheadLoggingAsync();\n```\nFor more information, see [SQLite Write-Ahead Logging](https://www.sqlite.org/wal.html) on sqlite.org.\n### Copy a database\nThere are several cases where it may be necessary to copy a SQLite database:\n1. A database has shipped with your application but must be copied or moved to writeable storage on the mobile device.\n2. You need to make a backup or copy of the database.\n3. You need to version, move, or rename the database file.\nIn general, moving, renaming, or copying a database file is the same process as any other file type with a few additional considerations:\n1. All database connections should be closed before attempting to move the database file.\n2. If you use Write-Ahead Logging, SQLite will create a Shared Memory Access (.shm) file and a (Write Ahead Log) (.wal) file. Ensure that you apply any changes to these files as well.\nMigrate from SQLite to Microsoft SQL with mssql-python\nhttps://learn.microsoft.com/sql/connect/python/mssql-python/migrate-from-sqlite?view=sql-server-ver17\n# Migrate from SQLite to Microsoft SQL with mssql-python\nSQLite is the default database for many Python projects, FastAPI, and Flask apps. It lets you build your application quickly by delaying the data platform decision until later. When it's time to take your application to production, you need support for concurrent users, role-based security, high availability, disaster recovery, and other enterprise features. You need to migrate to Microsoft SQL using the mssql-python driver.\n## SQL dialect differences\nWhen you migrate from SQLite to Microsoft SQL, yo"
+      },
+      {
+        "stage": "PLAN",
+        "urls": [
+          "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0",
+          "https://learn.microsoft.com/dotnet/maui/media/code-sample.png?view=net-maui-10.0",
+          "https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite",
+          "https://learn.microsoft.com/en-us/dotnet/framework/data/adonet",
+          "https://learn.microsoft.com/windows/uwp/data-access/sqlite-databases#add-and-retrieve-data-in-a-sqlite-database",
+          "https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqliteconnection",
+          "https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqlitedatareader.read?view=msdata-sqlite-2.0.0&preserve-view=true#Microsoft_Data_Sqlite_SqliteDataReader_Read",
+          "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#advanced-configuration",
+          "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+          "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#create-a-database-access-class"
+        ],
+        "excerpt": ".NET MAUI local databases\nhttps://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0\n# .NET MAUI local databases\n[!\\[Browse sample.\\](https://learn.microsoft.com/dotnet/maui/media/code-sample.png?view=net-maui-10.0) Browse the sample](/en-us/samples/dotnet/maui-samples/database-sqlite)\nThe SQLite database engine allows .NET Multi-platform App UI (.NET MAUI) apps to load and save data objects in shared code. You can integrate SQLite.NET into .NET MAUI apps, to store and retrieve information in a local database, by following these steps:\n1. Install the NuGet package.\n2. Configure constants.\n3. Create TodoItem class.\n4. Create a database access class.\n5. Access data.\n6. Advanced configuration.\nThis article uses the **sqlite-net-pcl** NuGet package to provide SQLite database access to a table to store todo items. An alternative is to use the [Microsoft.Data.Sqlite](https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite) NuGet package, which is a lightweight [ADO.NET](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet) provider for SQLite. Microsoft.Data.Sqlite implements the common ADO.NET abstractions for functionality such as connections, commands, and data readers.\n## Install the SQLite NuGet package\nUse the NuGet package manager to search for the **sqlite-net-pcl** package and add the latest version to your .NET MAUI app project.\nThere are a number of NuGet packages with similar names. The correct package has these attributes:\n1. **ID:** sqlite-net-pcl\n2. **Authors:** SQLite-net\n3. **Owners:** praeclarum\n4. **NuGet link:**[sqlite-net-pcl](https://www.nuget.org/packages/sqlite-net-pcl/)\nDespite the package name, use the **sqlite-net-pcl** NuGet package in .NET MAUI projects.\nImportant\nSQLite.NET is a third-party library that's supported from the [praeclarum/sqlite-net repo](https://github.com/praeclarum/sqlite-net).\nUse a SQLite database in a UWP app\nhttps://learn.microsoft.com/windows/uwp/data-access/sqlite-databases#add-and-retrieve-data-in-a-sqlite-database\n# Use a SQLite database in a UWP app\n## Add and retrieve data in a SQLite database\nWe'll do these things:\n1️⃣ Prepare the data access class.\n2️⃣ Initialize the SQLite database.\n3️⃣ Insert data into the SQLite database.\n4️⃣ Retrieve data from the SQLite database.\n5️⃣ Add a basic user interface.\n### Prepare the data access class\nOpen the `DataAccess` class in your project and make that class static.\nNote\nWhile our example will place data access code in a static class, it's just a design choice and is completely optional.\n```csharp\npublic static class DataAccess\n{\n\n}\n```\nAdd the following using statements to the top of this file.\n```csharp\nusing Microsoft.Data.Sqlite;\nusing System.Collections.Generic;\n```\n### Initialize the SQLite database\nAdd a method to the `DataAccess` class that initializes the SQLite database.\nThis code creates the SQLite database and stores it in the application's local data store.\nIn this example, we name the database `sqlliteSample.db` but you can use whatever name you want as long as you use that name in all [SqliteConnection](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqliteconnection) objects that you instantiate.\nIn the constructor of the **App.xaml.cs** file of your UWP project, call the `InitializeDatabase` method of the `DataAccess` class.\n```csharp\npublic App()\n{\n    this.InitializeComponent();\n    this.Suspending += OnSuspending;\n\n    DataAccess.InitializeDatabase();\n}\n```\n### Insert data into the SQLite database\nAdd a method to the `DataAccess` class that inserts data into the SQLite database. This code uses parameters in the query to prevent SQL injection attacks.\n### Retrieve data from the SQLite database\nAdd a method that gets rows of data from a SQLite database.\nThe [Read](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqlitedatareader.read?view=msdata-sqlite-2.0.0&preserve-view=true#Microsoft_Data_Sqlite_SqliteDataReader_Read) method advances through the rows of returned data. It returns `true` if there are rows left, otherwise it returns `false`.\n.NET MAUI local databases\nhttps://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#advanced-configuration\n# .NET MAUI local databases\n## Advanced configuration\nSQLite provides a robust API with more features than are covered in this article and the sample app. The following sections cover features that are important for scalability.\nFor more information, see [SQLite Documentation](https://www.sqlite.org/docs.html) on sqlite.org.\n### Write-ahead logging\nBy default, SQLite uses a traditional rollback journal. A copy of the unchanged database content is written into a separate rollback file, then the changes are written directly to the database file. The COMMIT occurs when the rollback journal is deleted.\nWrite-Ahead Logging (WAL) writes changes into a separate WAL file first. In WAL mode, a COMMIT is a special record, appended to the WAL file, which allows multiple transactions to occur in a single WAL file. A WAL file is merged back into the database file in a special operation called a *checkpoint*.\nWAL can be faster for local databases because readers and writers do not block each other, allowing read and write operations to be concurrent. However, WAL mode doesn't allow changes to the *page size*, adds additional file associations to the database, and adds the extra *checkpointing* operation.\nTo enable WAL in SQLite.NET, call the `EnableWriteAheadLoggingAsync` method on the `SQLiteAsyncConnection` instance:\n```csharp\nawait Database.EnableWriteAheadLoggingAsync();\n```\nFor more information, see [SQLite Write-Ahead Logging](https://www.sqlite.org/wal.html) on sqlite.org.\n### Copy a database\nThere are several cases where it may be necessary to copy a SQLite database:\n1. A database has shipped with your application but must be copied or moved to writeable storage on the mobile device.\n2. You need to make a backup or copy of the database.\n3. You need to version, move, or rename the database file.\nIn general, moving, renaming, or copying a database file is the same process as any other file type with a few additional considerations:\n1. All database connections should be closed before attempting to move the database file.\n2. If you use Write-Ahead Logging, SQLite will create a Shared Memory Access (.shm) file and a (Write Ahead Log) (.wal) file. Ensure that you apply any changes to these files as well.\nTutorial: Use a SQLite database in a Windows app\nhttps://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access\n# Tutorial: Use a SQLite database in a Windows app\n[SQLite](https://sqlite.org/index.html) provides a reliable, lightweight database solution for storing data locally in Windows apps. Unlike traditional database systems that require separate server installations and complex configurations, SQLite runs entirely within your application process and stores data in a single file on the user's device.\nThis tutorial shows you how to integrate SQLite into your WinUI application using Microsoft's recommended data access libraries. You'll learn to set up a database, create tables, and implement basic data operations—all while following security best practices to protect against common vulnerabilities.\n## What you'll accomplish\nIn this tutorial, you'll learn how to:\n1. Configure your Windows app to use SQLite with the Microsoft.Data.Sqlite library\n2. Create and initialize a local database\n3. Implement secure data insertion and retrieval methods\n4. Build a simple user interface to interact with your data\n## Prerequisites\nTo complete this tutorial, you need:\n1. Visual Studio 2026 or later with **WinUI application development** workload\n2. Basic familiarity with C# and XAML\n3. Understanding of fundamental database concepts\n## Key improvements this approach offers\nUsing SQLite for local data storage in your Windows app offers several advantages:\n1. Simplified deployment: No separate database server installation required\n2. Enhanced security: Data stays local on the user's device\n3. Improved performance: Direct file access eliminates network latency\n4. Reduced complexity: Single-file database simplifies backup and migration\nThe techniques you'll learn apply to any Windows app that needs to store structured data locally, from simple settings storage to complex data management scenarios.\nTip\nYou can use AI assistance to help avoid SQL injection attacks in SQLite.\n## Benefits of SQLite for local storage\n✔️ SQLite is lightweight and self-contained. It's a code library without any other dependencies. There's nothing to configure.\n✔️ There's no database server. The client and the server run in the same process.\n✔️ SQLite is in the public domain so you can freely use and distribute it with your app.\n✔️ SQLite works across platforms and architectures.\nYou can read more about SQLite [here](https://sqlite.org/about.html).\n.NET MAUI local databases\nhttps://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#create-a-database-access-class\n# .NET MAUI local databases\n## Create a database access class\nA database wrapper class abstracts the data access layer from the rest of the app. This class centralizes query logic and simplifies the management of database initialization, making it easier to refactor or expand data operations as the app grows. The sample app defines a `TodoItemDatabase` class for this purpose.\n### Lazy initialization\nThe `TodoItemDatabase` uses asynchronous lazy initialization to delay initialization of the database until it's first accessed, with a simple `Init` method that gets called by each method in the class:\n```csharp\npublic class TodoItemDatabase\n{\n    SQLiteAsyncConnection database;\n\n    async Task Init()\n    {\n        if (database is not null)\n            return;\n\n        database = new SQLiteAsyncConnection(Constants.DatabasePath, Constants.Flags);\n        var result = await database.CreateTableAsync<TodoItem>();\n"
+      },
+      {
+        "stage": "TASKS",
+        "urls": [
+          "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+          "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0",
+          "https://learn.microsoft.com/dotnet/maui/media/code-sample.png?view=net-maui-10.0",
+          "https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite",
+          "https://learn.microsoft.com/en-us/dotnet/framework/data/adonet",
+          "https://learn.microsoft.com/windows/uwp/data-access/sqlite-databases",
+          "https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app",
+          "https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite",
+          "https://learn.microsoft.com/en-us/dotnet/api/system.data.common",
+          "https://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#advanced-configuration"
+        ],
+        "excerpt": "Tutorial: Use a SQLite database in a Windows app\nhttps://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access\n# Tutorial: Use a SQLite database in a Windows app\n[SQLite](https://sqlite.org/index.html) provides a reliable, lightweight database solution for storing data locally in Windows apps. Unlike traditional database systems that require separate server installations and complex configurations, SQLite runs entirely within your application process and stores data in a single file on the user's device.\nThis tutorial shows you how to integrate SQLite into your WinUI application using Microsoft's recommended data access libraries. You'll learn to set up a database, create tables, and implement basic data operations—all while following security best practices to protect against common vulnerabilities.\n## What you'll accomplish\nIn this tutorial, you'll learn how to:\n1. Configure your Windows app to use SQLite with the Microsoft.Data.Sqlite library\n2. Create and initialize a local database\n3. Implement secure data insertion and retrieval methods\n4. Build a simple user interface to interact with your data\n## Prerequisites\nTo complete this tutorial, you need:\n1. Visual Studio 2026 or later with **WinUI application development** workload\n2. Basic familiarity with C# and XAML\n3. Understanding of fundamental database concepts\n## Key improvements this approach offers\nUsing SQLite for local data storage in your Windows app offers several advantages:\n1. Simplified deployment: No separate database server installation required\n2. Enhanced security: Data stays local on the user's device\n3. Improved performance: Direct file access eliminates network latency\n4. Reduced complexity: Single-file database simplifies backup and migration\nThe techniques you'll learn apply to any Windows app that needs to store structured data locally, from simple settings storage to complex data management scenarios.\nTip\nYou can use AI assistance to help avoid SQL injection attacks in SQLite.\n## Benefits of SQLite for local storage\n✔️ SQLite is lightweight and self-contained. It's a code library without any other dependencies. There's nothing to configure.\n✔️ There's no database server. The client and the server run in the same process.\n✔️ SQLite is in the public domain so you can freely use and distribute it with your app.\n✔️ SQLite works across platforms and architectures.\nYou can read more about SQLite [here](https://sqlite.org/about.html).\n.NET MAUI local databases\nhttps://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0\n# .NET MAUI local databases\n[!\\[Browse sample.\\](https://learn.microsoft.com/dotnet/maui/media/code-sample.png?view=net-maui-10.0) Browse the sample](/en-us/samples/dotnet/maui-samples/database-sqlite)\nThe SQLite database engine allows .NET Multi-platform App UI (.NET MAUI) apps to load and save data objects in shared code. You can integrate SQLite.NET into .NET MAUI apps, to store and retrieve information in a local database, by following these steps:\n1. Install the NuGet package.\n2. Configure constants.\n3. Create TodoItem class.\n4. Create a database access class.\n5. Access data.\n6. Advanced configuration.\nThis article uses the **sqlite-net-pcl** NuGet package to provide SQLite database access to a table to store todo items. An alternative is to use the [Microsoft.Data.Sqlite](https://learn.microsoft.com/en-us/dotnet/standard/data/sqlite) NuGet package, which is a lightweight [ADO.NET](https://learn.microsoft.com/en-us/dotnet/framework/data/adonet) provider for SQLite. Microsoft.Data.Sqlite implements the common ADO.NET abstractions for functionality such as connections, commands, and data readers.\n## Install the SQLite NuGet package\nUse the NuGet package manager to search for the **sqlite-net-pcl** package and add the latest version to your .NET MAUI app project.\nThere are a number of NuGet packages with similar names. The correct package has these attributes:\n1. **ID:** sqlite-net-pcl\n2. **Authors:** SQLite-net\n3. **Owners:** praeclarum\n4. **NuGet link:**[sqlite-net-pcl](https://www.nuget.org/packages/sqlite-net-pcl/)\nDespite the package name, use the **sqlite-net-pcl** NuGet package in .NET MAUI projects.\nImportant\nSQLite.NET is a third-party library that's supported from the [praeclarum/sqlite-net repo](https://github.com/praeclarum/sqlite-net).\nUse a SQLite database in a UWP app\nhttps://learn.microsoft.com/windows/uwp/data-access/sqlite-databases\n# Use a SQLite database in a UWP app\nYou can use SQLite to store and retrieve data in a light-weight database on the user's device. This guide shows you how.\n## Some benefits of using SQLite for local storage\n✔️ SQLite is light-weight and self-contained. It's a code library without any other dependencies. There's nothing to configure.\n✔️ There's no database server. The client and the server run in the same process.\n✔️ SQLite is in the public domain so you can freely use and distribute it with your app.\n✔️ SQLite works across platforms and architectures.\nYou can read more about SQLite [here](https://sqlite.org/about.html).\n## Choose an abstraction layer\nWe recommend that you use either the Entity Framework Core or the open-source [SQLite library](https://github.com/aspnet/Microsoft.Data.Sqlite/) built by Microsoft.\n### Entity Framework Core\nEntity Framework (EF) is an object-relational mapper that you can use to work with relational data by using domain-specific objects. If you've already used this framework to work with data in other .NET apps, you can migrate that code to a UWP app and it will work with appropriate changes to the connection string.\nTo try it out, see [Getting Started with EF Core](https://learn.microsoft.com/en-us/ef/core/get-started/overview/first-app).\n### SQLite library\nThe [Microsoft.Data.Sqlite](https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite) library implements the interfaces in the [System.Data.Common](https://learn.microsoft.com/en-us/dotnet/api/system.data.common) namespace. Microsoft actively maintains these implementations, and they provide an intuitive wrapper around the low-level native SQLite API.\nThe rest of this guide helps you to use this library.\n.NET MAUI local databases\nhttps://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#advanced-configuration\n# .NET MAUI local databases\n## Advanced configuration\nSQLite provides a robust API with more features than are covered in this article and the sample app. The following sections cover features that are important for scalability.\nFor more information, see [SQLite Documentation](https://www.sqlite.org/docs.html) on sqlite.org.\n### Write-ahead logging\nBy default, SQLite uses a traditional rollback journal. A copy of the unchanged database content is written into a separate rollback file, then the changes are written directly to the database file. The COMMIT occurs when the rollback journal is deleted.\nWrite-Ahead Logging (WAL) writes changes into a separate WAL file first. In WAL mode, a COMMIT is a special record, appended to the WAL file, which allows multiple transactions to occur in a single WAL file. A WAL file is merged back into the database file in a special operation called a *checkpoint*.\nWAL can be faster for local databases because readers and writers do not block each other, allowing read and write operations to be concurrent. However, WAL mode doesn't allow changes to the *page size*, adds additional file associations to the database, and adds the extra *checkpointing* operation.\nTo enable WAL in SQLite.NET, call the `EnableWriteAheadLoggingAsync` method on the `SQLiteAsyncConnection` instance:\n```csharp\nawait Database.EnableWriteAheadLoggingAsync();\n```\nFor more information, see [SQLite Write-Ahead Logging](https://www.sqlite.org/wal.html) on sqlite.org.\n### Copy a database\nThere are several cases where it may be necessary to copy a SQLite database:\n1. A database has shipped with your application but must be copied or moved to writeable storage on the mobile device.\n2. You need to make a backup or copy of the database.\n3. You need to version, move, or rename the database file.\nIn general, moving, renaming, or copying a database file is the same process as any other file type with a few additional considerations:\n1. All database connections should be closed before attempting to move the database file.\n2. If you use Write-Ahead Logging, SQLite will create a Shared Memory Access (.shm) file and a (Write Ahead Log) (.wal) file. Ensure that you apply any changes to these files as well.\n.NET MAUI local databases\nhttps://learn.microsoft.com/dotnet/maui/data-cloud/database-sqlite?view=net-maui-10.0#create-a-database-access-class\n# .NET MAUI local databases\n## Create a database access class\nA database wrapper class abstracts the data access layer from the rest of the app. This class centralizes query logic and simplifies the management of database initialization, making it easier to refactor or expand data operations as the app grows. The sample app defines a `TodoItemDatabase` class for this purpose.\n### Lazy initialization\nThe `TodoItemDatabase` uses asynchronous lazy initialization to delay initialization of the database until it's first accessed, with a simple `Init` method that gets called by each method in the class:\n```csharp\npublic class TodoItemDatabase\n{\n    SQLiteAsyncConnection database;\n\n    async Task Init()\n    {\n        if (database is not null)\n            return;\n\n        database = new SQLiteAsyncConnection(Constants.DatabasePath, Constants.Flags);\n        var result = await database.CreateTableAsync<TodoItem>();\n    }\n    ...\n}\n```\n### Data manipulation methods\nThe `TodoItemDatabase` class includes methods for the four types of data manipulation: create, read, edit, and delete. The SQLite.NET library provides a simple Object Relational Map (ORM) that allows you to store and retrieve objects without writing SQL statements.\nThe following example shows the data manipulation methods in"
+      }
+    ]
+  },
+  "validation_errors": []
+}

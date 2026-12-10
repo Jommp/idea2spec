@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-12-10T03:06:12.478946+00:00",
+  "tracked_files": 135,
+  "worktree_findings": [
+    {
+      "file": "SPEC-Idea2Spec-U4.md",
+      "code": "developer_path"
+    }
+  ],
+  "history_findings": [
+    {
+      "blob": "7a94145af49e659dde080c54744e5a5e53f6aac4",
+      "file": "SPEC-Idea2Spec-U4.md",
+      "code": "developer_path"
+    }
+  ],
+  "unique_history_blobs_scanned": 374,
+  "git_author_identities": 1,
+  "author_email_in_history": true,
+  "contract_original_preserved": true,
+  "contract_sha256": "8954a0831bf0c3fa5124c00da57ad231a89a5c7b6d0d2f9773cce170e24e3c5d",
+  "private_paths_ignored": true,
+  "history_rewritten": false,
+  "remote_repository_matches_configured_target": true,
+  "credentials_in_remote_url": false,
+  "rotation_required": false,
+  "public_git_history_ready": false,
+  "blocker": "History has developer paths/author identity; rewrite not authorized",
+  "limitations": "Pattern/configured-secret scan cannot guarantee absence of secrets",
+  "success": true
+}

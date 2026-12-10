@@ -1,0 +1,171 @@
+[
+  {
+    "actor": "test",
+    "input": "Especifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles."
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "SPEC",
+      "draft": "# SPEC\n\n## Problema\n\n**Supuesto explícito; revisar**\n\nSe requiere una aplicación web de gestión de tareas para un solo usuario que permita crear tareas con título obligatorio, listarlas y marcarlas como completadas. Los datos deben persistirse en SQLite manteniéndose tras recargas. No se necesita autenticación.\n\n## Alcance\n\n**Supuesto explícito; revisar**\n\nLa aplicación debe permitir crear tareas con título obligatorio, listar todas las tareas y marcarlas como completadas. El sistema guardará los datos en SQLite preservando la información tras recargar la página.\n\n## Fuera de alcance\n\n**Supuesto explícito; revisar**\n\nNo se implementarán operaciones de eliminación, exportación, importación, notificaciones, autenticación ni paginación. No se incluirán campos opcionales ni pagos.\n\n## No funcionales\n\n**Supuesto explícito; revisar**\n\nEl sistema debe rechazar la creación de tareas si el título está vacío. Las tareas completadas deben ser visibles en la lista de tareas.\n\n## Supuestos\n\n**Supuesto explícito; revisar**\n\nSe asume que el usuario interactúa con una interfaz web simple sin necesidad de inicio de sesión. Se asume que SQLite es el motor de base de datos elegido para la persistencia local.\n\n## Fuente de alcance del usuario (sin ampliaciones del modelo)\n\nEspecifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles.\n\n## Requisitos y criterios de aceptación\n\n### RF-01\n\nEspecifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles.\n\nCriterio: El sistema permite crear nuevas tareas.\nEl sistema rechaza la creación de tareas si el título está vacío.\nEl sistema permite listar todas las tareas.\nEl sistema permite marcar tareas como completadas.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n### RF-05\n\nGuardar en SQLite, preserve after reload.\n\nCriterio: Los datos se guardan en SQLite y se preservan tras recargar la página.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n### RF-06\n\nSin login.\n\nCriterio: El sistema opera sin autenticación de usuario.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata",
+        "https://learn.microsoft.com/ef/core/providers/sqlite/limitations",
+        "https://learn.microsoft.com/ef/core/saving/concurrency#native-database-generated-concurrency-tokens",
+        "https://learn.microsoft.com/ef/core/providers/sqlite/functions",
+        "https://learn.microsoft.com/ef/core/modeling/value-conversions",
+        "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+        "https://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command"
+      ],
+      "errors": [
+        "RF-05: criterio añade capacidades: pagination",
+        "SPEC/Alcance: capacidad fuera de alcance; separar propuesta"
+      ],
+      "rounds": 1,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "refinar",
+      "text": "Corrige estos errores de estructura sin cambiar requisitos. En SPEC elige source_quote que incluya los verbos del criterio, usando el párrafo completo si hace falta. Todos los pasos deben cubrir TODOS los RF confirmados, no solo RF-01. Un paso puede referenciar varios RF si los implementa conjuntamente. Elimina capacidades no solicitadas, también en arquitectura. Errores: RF-05: criterio añade capacidades: pagination; SPEC/Alcance: capacidad fuera de alcance; separar propuesta"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "SPEC",
+      "draft": "# SPEC\n\n## Problema\n\n**Supuesto explícito; revisar**\n\nSe requiere especificar una aplicación web de gestión de tareas para un solo usuario que permita crear tareas con título obligatorio, listarlas y marcarlas como completadas.\n\n## Alcance\n\n**Supuesto explícito; revisar**\n\nLa aplicación debe permitir la creación de tareas con campo título obligatorio, la visualización de la lista de tareas y la acción de marcar una tarea como completada. Los datos se guardarán en SQLite y persistirán tras recarga.\n\n## Fuera de alcance\n\n**Supuesto explícito; revisar**\n\nNo se incluye autenticación (login), eliminación de tareas, exportación/importación de datos, notificaciones, pagos ni paginación. Las capacidades no solicitadas como auth, delete, export, import, incomplete, notifications, optional_content y pagination están excluidas.\n\n## No funcionales\n\n**Supuesto explícito; revisar**\n\nEl sistema debe operar en modo single-user sin requerir inicio de sesión. La persistencia se realizará mediante SQLite asegurando que los datos se conserven después de una recarga.\n\n## Supuestos\n\n**Supuesto explícito; revisar**\n\nSe asume que el título es un campo obligatorio para la creación de tareas y que el sistema debe rechazar cualquier intento de creación con título vacío. Se asume que las tareas completadas deben ser visibles en la lista.\n\n## Fuente de alcance del usuario (sin ampliaciones del modelo)\n\nEspecifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles.\n\n## Requisitos y criterios de aceptación\n\n### RF-01\n\nEspecifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles.\n\nCriterio: El sistema permite crear una tarea solo si se proporciona un título no vacío.\nEl sistema muestra la lista de todas las tareas creadas.\nEl sistema permite marcar una tarea existente como completada.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n### RF-04\n\nGuardar en SQLite, preserve after reload.\n\nCriterio: Los datos de las tareas se guardan en una base de datos SQLite y persisten tras recargar la aplicación.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n### RF-05\n\nSin login.\n\nCriterio: El sistema no requiere autenticación de usuario para acceder a sus funcionalidades.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata",
+        "https://learn.microsoft.com/ef/core/providers/sqlite/limitations",
+        "https://learn.microsoft.com/ef/core/saving/concurrency#native-database-generated-concurrency-tokens",
+        "https://learn.microsoft.com/ef/core/providers/sqlite/functions",
+        "https://learn.microsoft.com/ef/core/modeling/value-conversions",
+        "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+        "https://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command"
+      ],
+      "errors": [],
+      "rounds": 2,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "confirmar"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "PLAN",
+      "draft": "# PLAN\n\n## Arquitectura\n\n**Supuesto explícito; revisar**\n\nSe propone una arquitectura de aplicación web simple (single-page) que utiliza SQLite para la persistencia de datos. Se asume el uso de un framework ligero compatible con SQLite y se descartan tecnologías como Kusto o Azure Data Explorer por no estar solicitadas en los requisitos funcionales.\n\n## Decisiones\n\n**Supuesto explícito; revisar**\n\nSe decide que la validación del título vacío se realizará en el controlador de creación antes de persistir datos. Se decide que la visualización mostrará todas las tareas sin paginación, cumpliendo así el requisito de listar tareas y marcando como completadas solo aquellas con estado actualizado.\n\n## Dependencias\n\n**Supuesto explícito; revisar**\n\nP-01 depende de RF-01 (creación), RF-04 (persistencia) y RF-05 (sin login). P-02 depende de RF-01, RF-04 y RF-05. P-03 depende de RF-01, RF-04 y RF-05.\n\n## Implementación\n\n**Supuesto explícito; revisar**\n\nPaso 1: Implementar endpoint POST para crear tarea con validación de título no vacío (RF-01, RF-04). Paso 2: Implementar endpoint GET para listar tareas y mostrar estado completado (RF-01, RF-05). Paso 3: Implementar endpoint PUT para marcar tarea como completada (RF-01).\n\n## Pruebas\n\n**Supuesto explícito; revisar**\n\nSe verificará que la creación de tarea con título vacío sea rechazada. Se verificará que la lista muestre todas las tareas creadas. Se verificará que el estado de completado se persista en SQLite tras recarga.\n\n## Requisitos y criterios de aceptación\n\n### P-01\n\nImplementar lógica para crear tarea con validación de título no vacío y persistencia en SQLite.\n\nCriterio: El sistema permite crear una tarea solo si se proporciona un título no vacío. Los datos se guardan en SQLite.\n\nReferencias: RF-01, RF-04\n\nDependencias: Ninguna\n\n### P-02\n\nImplementar lógica para listar todas las tareas y mostrar su estado de completado.\n\nCriterio: El sistema muestra la lista de todas las tareas creadas. El sistema permite marcar una tarea existente como completada.\n\nReferencias: RF-01, RF-05\n\nDependencias: Ninguna\n\n### P-03\n\nImplementar lógica para actualizar el estado de una tarea a completado.\n\nCriterio: El sistema permite marcar una tarea existente como completada.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata",
+        "https://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command",
+        "https://learn.microsoft.com/ef/core/providers/sqlite/value-generation#disabling-autoincrement-for-default-sqlite-value-generation",
+        "https://learn.microsoft.com/ef/core/providers/sqlite/limitations#migrations-limitations",
+        "https://learn.microsoft.com/en-us/dotnet/api/microsoft.entityframeworkcore.migrations.migrationbuilder.sql",
+        "https://learn.microsoft.com/dotnet/standard/data/sqlite/adonet-limitations",
+        "https://learn.microsoft.com/en-us/dotnet/api/microsoft.data.sqlite.sqlitedatareader.getschematable"
+      ],
+      "errors": [],
+      "rounds": 1,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "confirmar"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "review",
+      "stage": "TASKS",
+      "draft": "# TASKS\n\n## Estrategia\n\n**Supuesto explícito; revisar**\n\nSe ejecutan las tareas de implementación basándose estrictamente en los requisitos funcionales aprobados (RF-01, RF-04, RF-05), sin añadir operaciones CRUD no solicitadas ni tecnologías externas. La validación del título vacío se realiza exclusivamente en el controlador antes de la persistencia, y la visualización incluye todas las tareas creadas sin paginación.\n\n## Requisitos y criterios de aceptación\n\n### T-01\n\nImplementar endpoint POST para crear tarea con validación de título no vacío y persistencia en SQLite.\n\nCriterio: El sistema permite crear una tarea solo si se proporciona un título no vacío. Los datos se guardan en SQLite.\n\nReferencias: RF-01, RF-04\n\nDependencias: Ninguna\n\n### T-02\n\nImplementar endpoint GET para listar todas las tareas creadas y mostrar su estado de completado.\n\nCriterio: El sistema muestra la lista de todas las tareas creadas. El sistema permite marcar una tarea existente como completada.\n\nReferencias: RF-01, RF-05\n\nDependencias: Ninguna\n\n### T-03\n\nImplementar endpoint PUT para actualizar el estado de una tarea a completado.\n\nCriterio: El sistema permite marcar una tarea existente como completada.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+      "questions": [],
+      "references": [
+        "https://learn.microsoft.com/dotnet/standard/data/sqlite/metadata#query-result-metadata",
+        "https://learn.microsoft.com/ef/core/providers/sqlite/limitations",
+        "https://learn.microsoft.com/ef/core/saving/concurrency#native-database-generated-concurrency-tokens",
+        "https://learn.microsoft.com/ef/core/providers/sqlite/functions",
+        "https://learn.microsoft.com/ef/core/modeling/value-conversions",
+        "https://learn.microsoft.com/windows/apps/develop/data-access/sqlite-data-access",
+        "https://learn.microsoft.com/fabric/real-time-intelligence/schema-best-practice",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/scalar-data-types/",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-table-command",
+        "https://learn.microsoft.com/en-us/azure/data-explorer/kusto/management/create-ingestion-mapping-command"
+      ],
+      "errors": [],
+      "rounds": 1,
+      "actions": [
+        "confirmar",
+        "refinar <aclaración>",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "confirmar"
+    }
+  },
+  {
+    "actor": "graph",
+    "payload": {
+      "kind": "publication",
+      "proposal": {
+        "repository": "Jommp/idea2spec",
+        "title": "Idea2Spec · a7ec01025f2240d184dc20be94f35385",
+        "body": "# SPEC\n\n## Problema\n\n**Supuesto explícito; revisar**\n\nSe requiere especificar una aplicación web de gestión de tareas para un solo usuario que permita crear tareas con título obligatorio, listarlas y marcarlas como completadas.\n\n## Alcance\n\n**Supuesto explícito; revisar**\n\nLa aplicación debe permitir la creación de tareas con campo título obligatorio, la visualización de la lista de tareas y la acción de marcar una tarea como completada. Los datos se guardarán en SQLite y persistirán tras recarga.\n\n## Fuera de alcance\n\n**Supuesto explícito; revisar**\n\nNo se incluye autenticación (login), eliminación de tareas, exportación/importación de datos, notificaciones, pagos ni paginación. Las capacidades no solicitadas como auth, delete, export, import, incomplete, notifications, optional_content y pagination están excluidas.\n\n## No funcionales\n\n**Supuesto explícito; revisar**\n\nEl sistema debe operar en modo single-user sin requerir inicio de sesión. La persistencia se realizará mediante SQLite asegurando que los datos se conserven después de una recarga.\n\n## Supuestos\n\n**Supuesto explícito; revisar**\n\nSe asume que el título es un campo obligatorio para la creación de tareas y que el sistema debe rechazar cualquier intento de creación con título vacío. Se asume que las tareas completadas deben ser visibles en la lista.\n\n## Fuente de alcance del usuario (sin ampliaciones del modelo)\n\nEspecifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles.\n\n## Requisitos y criterios de aceptación\n\n### RF-01\n\nEspecifica una web de tareas single-user: create task con título obligatorio, list tasks y mark done. Guardar en SQLite, preserve after reload. Sin login. Acceptance: empty title rejected y completadas visibles.\n\nCriterio: El sistema permite crear una tarea solo si se proporciona un título no vacío.\nEl sistema muestra la lista de todas las tareas creadas.\nEl sistema permite marcar una tarea existente como completada.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n### RF-04\n\nGuardar en SQLite, preserve after reload.\n\nCriterio: Los datos de las tareas se guardan en una base de datos SQLite y persisten tras recargar la aplicación.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n### RF-05\n\nSin login.\n\nCriterio: El sistema no requiere autenticación de usuario para acceder a sus funcionalidades.\n\nReferencias: Ninguna\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n\n\n---\n\n# PLAN\n\n## Arquitectura\n\n**Supuesto explícito; revisar**\n\nSe propone una arquitectura de aplicación web simple (single-page) que utiliza SQLite para la persistencia de datos. Se asume el uso de un framework ligero compatible con SQLite y se descartan tecnologías como Kusto o Azure Data Explorer por no estar solicitadas en los requisitos funcionales.\n\n## Decisiones\n\n**Supuesto explícito; revisar**\n\nSe decide que la validación del título vacío se realizará en el controlador de creación antes de persistir datos. Se decide que la visualización mostrará todas las tareas sin paginación, cumpliendo así el requisito de listar tareas y marcando como completadas solo aquellas con estado actualizado.\n\n## Dependencias\n\n**Supuesto explícito; revisar**\n\nP-01 depende de RF-01 (creación), RF-04 (persistencia) y RF-05 (sin login). P-02 depende de RF-01, RF-04 y RF-05. P-03 depende de RF-01, RF-04 y RF-05.\n\n## Implementación\n\n**Supuesto explícito; revisar**\n\nPaso 1: Implementar endpoint POST para crear tarea con validación de título no vacío (RF-01, RF-04). Paso 2: Implementar endpoint GET para listar tareas y mostrar estado completado (RF-01, RF-05). Paso 3: Implementar endpoint PUT para marcar tarea como completada (RF-01).\n\n## Pruebas\n\n**Supuesto explícito; revisar**\n\nSe verificará que la creación de tarea con título vacío sea rechazada. Se verificará que la lista muestre todas las tareas creadas. Se verificará que el estado de completado se persista en SQLite tras recarga.\n\n## Requisitos y criterios de aceptación\n\n### P-01\n\nImplementar lógica para crear tarea con validación de título no vacío y persistencia en SQLite.\n\nCriterio: El sistema permite crear una tarea solo si se proporciona un título no vacío. Los datos se guardan en SQLite.\n\nReferencias: RF-01, RF-04\n\nDependencias: Ninguna\n\n### P-02\n\nImplementar lógica para listar todas las tareas y mostrar su estado de completado.\n\nCriterio: El sistema muestra la lista de todas las tareas creadas. El sistema permite marcar una tarea existente como completada.\n\nReferencias: RF-01, RF-05\n\nDependencias: Ninguna\n\n### P-03\n\nImplementar lógica para actualizar el estado de una tarea a completado.\n\nCriterio: El sistema permite marcar una tarea existente como completada.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n\n\n---\n\n# TASKS\n\n## Estrategia\n\n**Supuesto explícito; revisar**\n\nSe ejecutan las tareas de implementación basándose estrictamente en los requisitos funcionales aprobados (RF-01, RF-04, RF-05), sin añadir operaciones CRUD no solicitadas ni tecnologías externas. La validación del título vacío se realiza exclusivamente en el controlador antes de la persistencia, y la visualización incluye todas las tareas creadas sin paginación.\n\n## Requisitos y criterios de aceptación\n\n### T-01\n\nImplementar endpoint POST para crear tarea con validación de título no vacío y persistencia en SQLite.\n\nCriterio: El sistema permite crear una tarea solo si se proporciona un título no vacío. Los datos se guardan en SQLite.\n\nReferencias: RF-01, RF-04\n\nDependencias: Ninguna\n\n### T-02\n\nImplementar endpoint GET para listar todas las tareas creadas y mostrar su estado de completado.\n\nCriterio: El sistema muestra la lista de todas las tareas creadas. El sistema permite marcar una tarea existente como completada.\n\nReferencias: RF-01, RF-05\n\nDependencias: Ninguna\n\n### T-03\n\nImplementar endpoint PUT para actualizar el estado de una tarea a completado.\n\nCriterio: El sistema permite marcar una tarea existente como completada.\n\nReferencias: RF-01\n\nDependencias: Ninguna\n\n## Propuestas pendientes (NO son requisitos confirmados)\n\nNinguna\n\n## Supuestos explícitos (NO amplían el alcance)\n\nNinguno\n\n## Dudas bloqueantes\n\nNinguna\n",
+        "hash": "bea062d0e8d821bfb5d9aa4956f1e7b36a97aa375cd3c2e221b60b6bdecca6ec"
+      },
+      "errors": [],
+      "message": "Aprobación de etapa NO autoriza publicación. Si no hay destino configurado, termina localmente.",
+      "actions": [
+        "publicar <hash>",
+        "local",
+        "cancelar"
+      ]
+    }
+  },
+  {
+    "actor": "test",
+    "resume": {
+      "action": "local"
+    }
+  }
+]

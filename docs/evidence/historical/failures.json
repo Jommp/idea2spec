@@ -1,0 +1,47 @@
+[
+  {
+    "original": "real-N01-81e256393d31492493df746038a6b403/report.json",
+    "model": "qwen3.5:9b",
+    "case_id": "N01",
+    "seconds": 332.555,
+    "status": "blocked/error",
+    "errors": [
+      "Límite de refinamientos: retomar o cancelar"
+    ],
+    "validation_errors": [
+      "Faltan documentos SPEC, PLAN o TASKS"
+    ]
+  },
+  {
+    "original": "real-N01-9cd78224f59a49dfbc9f247bb1023dbf/report.json",
+    "model": "qwen3.5:4b",
+    "case_id": "N01",
+    "seconds": 265.057,
+    "status": "blocked/error",
+    "errors": [
+      "Límite de refinamientos: retomar o cancelar"
+    ],
+    "validation_errors": [
+      "Faltan documentos SPEC, PLAN o TASKS"
+    ]
+  },
+  {
+    "original": "real-N01-bc12350d27f24767874f5c573547240b/report.json",
+    "model": "qwen3.5:4b",
+    "case_id": "N01",
+    "seconds": 27.01,
+    "status": "blocked/error",
+    "errors": [
+      "Lectura MCP fallida o insegura; sin referencias inventadas"
+    ],
+    "validation_errors": [
+      "Faltan documentos SPEC, PLAN o TASKS"
+    ]
+  },
+  {
+    "original": "evaluation-before-context-fix/results.json",
+    "kind": "SDK nested callbacks intercepted before network",
+    "attempts_intercepted": 1148,
+    "dataset_sha256": "fb08af2966dd692962b3ee3f22b3848518b4a9fa8f8676c4a132f1613b92c66f"
+  }
+]
